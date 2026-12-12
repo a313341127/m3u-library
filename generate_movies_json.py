@@ -57,6 +57,13 @@ OUT_DIR = os.path.join(ROOT, "output", "api")
 # 兼容旧文件名：movies.json / movies_{region}.json
 OUT_MOVIES = os.path.join(OUT_DIR, "movies.json")
 
+# 中国大陆 IP 段（与 scripts/check_source_health._CN_NETWORKS 同源，缺省空表兜底）。
+# 直播线路排序用：国内段线路优先，境外段靠后（需 CF 中转，慢）。
+try:
+    from scripts.check_source_health import _CN_NETWORKS as _CN_NETS  # noqa: E402
+except Exception:
+    _CN_NETS = []
+
 # 纳入统一库的五分类（顺序 = 途播视图展示顺序）
 JELLYFIN_CATS = [
     ("movie", "m_", "电影"),
@@ -89,6 +96,42 @@ def popularity(hits, score, lines: int = 1, year: int = None) -> float:
     if year and year >= 2020:
         base *= (1.0 + (year - 2020) * 0.05)
     return base
+
+
+def _load_live_probe() -> dict:
+    """直播线路国内视角探测结果（scripts/probe_live_cn.py 产出）。
+    本机（中国大陆网络）逐条实测，是唯一可信的直播线路健康信号——
+    CI(境外)体检对国内运营商/地方 CDN 的结论不可信。缺失时返回空表（不剔除、只排不剔）。"""
+    global _LIVE_PROBE
+    if _LIVE_PROBE is None:
+        try:
+            with open(os.path.join(ROOT, "data", "live_probe.json"), encoding="utf-8") as f:
+                _LIVE_PROBE = json.load(f).get("urls", {}) or {}
+        except Exception:
+            _LIVE_PROBE = {}
+    return _LIVE_PROBE
+
+
+_LIVE_PROBE = None
+
+
+def _netloc_is_cn(url_: str) -> bool:
+    """netloc 是否为国内 IP/域名。优先体检表 cn 字段，IP 内联判断，域名不解析
+    （CI 里 DNS 解析慢且不可靠）。"""
+    d = _health.info(url_)
+    if d.get("cn") is True:
+        return True
+    if d.get("cn") is False:
+        return False
+    host = (urlparse(url_).netloc or "").split(":")[0]
+    try:
+        import ipaddress as _ipmod
+        a = _ipmod.ip_address(host)
+        return any(a in n for n in _CN_NETS)
+    except ValueError:
+        return False
+    except Exception:
+        return False
 
 
 def build_live(prefix: str) -> list:
@@ -179,14 +222,29 @@ def build_live(prefix: str) -> list:
                     rec["sources"].insert(0, u)  # 运营商源排最前
     for key in order:
         rec = merged[key]
-        # 直播保持直连（不进 worker 代理），仅剔除已确认失效的线路
-        def _keep(u):
-            if _op_netloc and urlparse(u).netloc.lower() == _op_netloc:
-                return True
-            return _health.playable(u)
-        sources = [u for u in rec.pop("sources") if _keep(u)]
+        # 直播线路：不做体检剔除（CI 境外体检对国内源结论不可信，误杀导致频道
+        # 整条消失——CCTV1/6 事故根因）。改为「国内视角排序 + 全死频道丢弃」：
+        #   运营商源(0) > 本机实测可播(1) > 国内段(2) > 未探测(3) > 本机实测不可达(4)
+        # 稳定排序保持测速优选顺序；全死频道（本机探测全 False）丢弃，避免"点开必打不开"。
+        probe = _load_live_probe()
+        def _lrank(u):
+            netloc = urlparse(u).netloc.lower()
+            if _op_netloc and netloc == _op_netloc:
+                return 0
+            p = probe.get(u)
+            if p is True:
+                return 1
+            if _netloc_is_cn(u):
+                return 2
+            if p is False:
+                return 4
+            return 3
+        sources = rec.pop("sources")
+        sources.sort(key=_lrank)
+        if probe and all(probe.get(u) is False for u in sources):
+            continue  # 该频道所有线路本机均实测不可达，丢弃
         if not sources:
-            continue  # 该频道所有线路都失效，丢弃避免途播点开黑屏
+            continue
         cat = key[0]
         # id 稳定：由 分类+频道名 决定
         ch_id = prefix + hashlib.md5(
