@@ -107,12 +107,12 @@ jobs:
           python main.py collect -n cc0cd $PAGES_FLAG $START_FLAG $SRC --no-generate
 
       - name: 修正被采集站误标为电影的电视晚会（改判为综艺，幂等）
+        # 防御：db 偶发损坏时本步会抛未捕获异常（"镜像损坏"属 DatabaseError，非 OperationalError），
+        # 一旦失败会连累后续所有步骤 skipped（整任务判红）。改为失败时降级跳过，不阻断主流程。
+        continue-on-error: true
         # 放在采集之后、所有生成之前：既覆盖本轮采集新入库的错分，也覆盖历史老数据。
         # 改 DB 而不是改生成代码 —— web / 途播 JSON / Jellyfin / M3U / 增量 KV 自动一致。
         # 幂等：跑第二遍命中 0 行，无副作用。
-        # 防御：脚本内部已有兜底降级，此处 continue-on-error 双保险 —— 本步属于
-        # 非核心清洗，偶发异常不应让后续采集/生成/部署全部 skipped（2026-11 教训）。
-        continue-on-error: true
         run: python scripts/fix_gala_categories.py --apply
 
       - name: 清理失效播放片源（链接健康检测，增量+安全阀）
@@ -127,9 +127,29 @@ jobs:
         # 按域名聚合所有播放地址，探测 direct/refer/proxy 三种取流方式可用性，写入
         # data/host_health.json。generate 据此把已知可用线路排前、全线已死的线路直接隐藏，
         # 从根上解决「点了播不了」。失败不阻断流水线（沿用上一份体检表）。
+        # 2026-12-12：增加境外 IP 视角修正 -> 同时产出 data/proxy_hosts.json（worker 中转清单）。
         continue-on-error: true
         run: |
           python scripts/check_source_health.py --workers 24 --min-urls 1 --samples 2
+
+      - name: 校验体检表新鲜度（防止静默过期导致死链冒充最优线路）
+        # 历史上体检步骤 continue-on-error 失败但流水线照绿，数据曾卡在 10-15 达 58 天，
+        # 死链域名（如 play.maoyanplay.top 占 10%）被当 direct 选进 best.m3u -> 用户打不开。
+        # 此处显式校验 updated_at 必须是今天，过期即 fail（让任务变红、邮件告警）。
+        run: |
+          python - <<'PY'
+          import json, datetime, sys
+          p = "data/host_health.json"
+          try:
+              d = json.load(open(p, encoding="utf-8"))
+              ts = datetime.datetime.strptime(d["updated_at"], "%Y-%m-%d %H:%M:%S").date()
+          except Exception as e:
+              print("FATAL: 体检表读取失败:", e); sys.exit(1)
+          today = datetime.date.today()
+          if ts != today:
+              print(f"FATAL: 体检表已过期 updated_at={ts} 今天={today} —— 死链可能冒充最优线路！"); sys.exit(1)
+          print("体检表新鲜度 OK:", d["updated_at"])
+          PY
 
       - name: 采集直播源（聚合源下载 + 测速择优，全量刷新）
         env:
@@ -171,6 +191,8 @@ jobs:
           cp scripts/shadowrocket_direct_rules.list output/
           cp scripts/shadowrocket_direct_module.conf output/
           cp scripts/direct_rules_clash.yaml output/
+          # 境外域名中转清单（体检产出）：worker 据此让境外源走 /proxy，修复"打不开"
+          cp data/proxy_hosts.json output/ 2>/dev/null || echo '[]' > output/proxy_hosts.json
 
       - name: 递增 DATA_VERSION（避免客户端/途播缓存旧数据）
         # worker 用 DATA_VERSION 做缓存键与查询参数；每次部署换新版，强制客户端拉取最新片源。
@@ -271,7 +293,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/live_logos/ data/host_health.json scripts/shadowrocket_direct_rules.list scripts/shadowrocket_direct_module.conf scripts/direct_rules_clash.yaml
+          git add data/live_logos/ data/host_health.json data/proxy_hosts.json scripts/shadowrocket_direct_rules.list scripts/shadowrocket_direct_module.conf scripts/direct_rules_clash.yaml
           if git diff --cached --quiet; then
             echo "数据库无变化，跳过提交"
           else
@@ -323,6 +345,9 @@ jobs:
           npx --yes wrangler@4 pages deploy output --project-name=qinjin --branch=production
 
       - name: 构建并部署分享站（带访问口令，独立项目 qs-agcl2）
+        # 防御：分享站是附属站点，其部署偶发失败（网络/CF 限流）不应把整个每日任务判红
+        # （主站/数据已在前面步骤安全落库）。降级跳过即可，后续可手动补部署。
+        continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

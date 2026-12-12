@@ -164,6 +164,31 @@ async function cachedFetch(url, ctx) {
   }
 }
 
+// 境外域名中转清单（体检产出）：境外源分片改走 /proxy，修复国内"打不开"
+let PROXY_HOSTS = null;
+async function loadProxyHosts(ctx, origin) {
+  if (PROXY_HOSTS) return PROXY_HOSTS;
+  try {
+    const res = await cachedFetch(origin + "/proxy_hosts.json?v=" + DATA_VERSION, ctx);
+    if (!res.ok) throw new Error("proxy_hosts " + res.status);
+    const j = await res.json();
+    PROXY_HOSTS = new Set((j.hosts || []).map((h) => h.toLowerCase()));
+  } catch (_) { PROXY_HOSTS = new Set(); }
+  return PROXY_HOSTS;
+}
+function isOverseasHost(url, hosts) {
+  if (!hosts || !hosts.size) return false;
+  try {
+    const u = new URL(url);
+    const h = u.hostname.toLowerCase();
+    const hp = u.host.toLowerCase(); // 含端口，匹配清单里的 "ip:port" 项
+    for (const x of hosts) {
+      if (h === x || h.endsWith("." + x) || hp === x) return true;
+    }
+    return false;
+  } catch (_) { return false; }
+}
+
 async function getManifest(ctx, origin) {
   if (MANIFEST) return MANIFEST;
   const res = await cachedFetch(dataUrl(origin), ctx);
@@ -1045,17 +1070,23 @@ async function streamProxy(data, id, url, request, ctx) {
   // 仅 EXT-X-KEY（解密密钥，体积小）仍走 worker /proxy 带 Referer 取回，保证解密成功。
   // 效果：m3u8 经 qinjin.pages.dev（随代理可达），分片直连源站 CDN（DIRECT）→ 既快又稳。
   const origin = url.origin;
+  // 境外域名清单：境外源改走 /proxy 中转（分片经 CF 代取），解决国内"打不开"
+  const proxyHosts = await loadProxyHosts(ctx, origin);
   for (const i of order) {
     // resolvePlayUrl 解析直链/分享页；解析失败则退回原始地址
     const real = (await resolvePlayUrl(sources[i], request)) || sources[i];
-    // 单文件直链（mp4/ts/flv）：直接 302 给客户端大陆网络直连，最快
+    // 单文件直链（mp4/ts/flv）：境外域名走 /proxy，其余 302 客户端直连最快
     if (/\.(mp4|ts|flv)(\?|$)/i.test(real.split("?")[0])) {
+      if (isOverseasHost(real, proxyHosts))
+        return new Response(null, { status: 302, headers: { "Location": origin + "/proxy?u=" + encodeURIComponent(real), "Access-Control-Allow-Origin": "*", "Cache-Control": "private, max-age=60" } });
       return redirect302(real);
     }
-    // m3u8：worker 取一次清单，改写为“客户端直连源站”的版本后返回
+    // m3u8：worker 取一次清单；境外源用 rewriteM3u8（分片走 /proxy），
+    // 其余保持客户端直连（省 CF 带宽、更流畅）。
     const text = await fetchM3u8Text(real, request);
     if (text && text.includes("#EXTM3U")) {
-      return m3u8Response(clientDirectM3u8(text, real, origin));
+      const overseas = isOverseasHost(real, proxyHosts);
+      return m3u8Response(overseas ? rewriteM3u8(text, real, origin) : clientDirectM3u8(text, real, origin));
     }
     // ⚠️ 该线路 worker 取不到清单（死链/过期分享页）：
     // 疑似国内 CDN（worker 海外出口被源站限、手机直连通常能放）→ 照旧 302；

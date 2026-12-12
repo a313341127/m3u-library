@@ -8,7 +8,46 @@
 // KV_DELTA），本 Worker 运行时读取并与静态基库合并——基库优先（含全量线路），
 // 基库没有的（本轮新增、尚未进静态库）走 KV 增量，实现新片实时可见、无需等 Pages 构建。
 
-const DATA_URL = "https://production.qinjin.pages.dev/api/movies.json?v=20260825d";
+const DATA_URL = "https://production.qinjin.pages.dev/api/movies.json?v=20261026";
+// 境外域名中转清单（体检产出，部署在 Pages 上）。这些域名解析到境外 IP，
+// 国内手机/车机直连不上；其 m3u8 分片必须走本 Worker 的 /proxy 才能播。
+const PROXY_HOSTS_URL = "https://production.qinjin.pages.dev/proxy_hosts.json";
+let PROXY_HOSTS = null;
+
+// 加载需中转的境外域名集合（边缘缓存 1h）。失败时返回空集（退化为直连，不影响正常播放）。
+async function loadProxyHosts(ctx) {
+  if (PROXY_HOSTS) return PROXY_HOSTS;
+  try {
+    const cache = caches.default;
+    let res = await cache.match(PROXY_HOSTS_URL);
+    if (!res) {
+      res = await fetch(PROXY_HOSTS_URL, { cf: { cacheTtl: 3600 } });
+      if (!res.ok) throw new Error("proxy_hosts " + res.status);
+      const cached = new Response(res.body, res);
+      cached.headers.set("Cache-Control", "max-age=3600");
+      if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(PROXY_HOSTS_URL, cached.clone()));
+    }
+    const j = await res.json();
+    PROXY_HOSTS = new Set((j.hosts || []).map((h) => h.toLowerCase()));
+  } catch (_) {
+    PROXY_HOSTS = new Set();
+  }
+  return PROXY_HOSTS;
+}
+
+function isOverseasHost(url, hosts) {
+  if (!hosts || !hosts.size) return false;
+  try {
+    const u = new URL(url);
+    const h = u.hostname.toLowerCase();
+    const hp = u.host.toLowerCase(); // 含端口，匹配清单里的 "ip:port" 项
+    for (const x of hosts) {
+      if (h === x || h.endsWith("." + x) || hp === x) return true;
+    }
+    return false;
+  } catch (_) { return false; }
+}
+
 const REGION_ORDER = [
   "中国大陆", "香港", "台湾", "美国", "日本", "韩国",
   "英国", "印度", "泰国", "欧美", "其他",
@@ -367,15 +406,177 @@ async function proxyFetch(target, origin, depth = 0) {
   }
 }
 
-// /Videos/{id}/stream?src=N  → 取第 N 条线路，代取并转发
+// ===== 客户端直连（2026-10-26 移植自 Pages worker：规避 worker 机房 IP 被源站封禁）=====
+// 网页端 qinjin.pages.dev 早已用此机制——worker 仅取一次 m3u8 清单并改写，
+// 分片交客户端大陆网络直连源站，手机/车机裸网也能流畅播放。
+function redirect302(loc) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      "Location": loc,
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": "private, max-age=60",
+    },
+  });
+}
+
+// 取源站 origin 作为 Referer 兜底（反盗链用）
+function extractBaseReferer(target) {
+  try { return new URL(target).origin + "/"; } catch (_) { return "https://qinjin.pages.dev/"; }
+}
+
+// 客户端直连版 m3u8 改写：分片(ts/mp4/aac)与嵌套播放列表改为“原始 CDN 绝对地址”，
+// 交客户端大陆网络直连源站拉流；仅 EXT-X-KEY 解密密钥仍走 worker /proxy（带 Referer 保证解密）。
+function clientDirectM3u8(text, base, origin) {
+  let baseUrl;
+  try { baseUrl = new URL(base); } catch (_) { baseUrl = null; }
+  const rf = baseUrl ? encodeURIComponent(baseUrl.origin + "/") : "";
+  return text.split("\n").map((line) => {
+    if (line.startsWith("#")) {
+      return line.replace(/URI="([^"]+)"/g, (mt, u) => {
+        try {
+          const abs = baseUrl ? new URL(u, baseUrl).href : u;
+          if (typeof abs === "string" && abs.startsWith("http"))
+            return `URI="${origin}/proxy?u=${encodeURIComponent(abs)}&rf=${rf}"`;
+          return mt;
+        } catch (_) { return mt; }
+      });
+    }
+    const t = line.trim();
+    if (!t) return line;
+    try {
+      const abs = baseUrl ? new URL(t, baseUrl).href : t;
+      if (typeof abs === "string" && abs.startsWith("http")) return abs; // 原始 CDN 直连
+      return line;
+    } catch (_) { return line; }
+  }).join("\n");
+}
+
+// 取一次 m3u8 清单文本（小文件，worker 取一次即可；分片由客户端直连）。
+// 兼容分享/播放页：遇到 html 自动解析出内部 m3u8 再递归。
+async function fetchM3u8Text(target) {
+  const ownRef = extractBaseReferer(target);
+  const strategies = [
+    { referer: ownRef },
+    { referer: "" },
+    { referer: "https://www.cc0cd.cc.cd/" },
+    { referer: "https://tv.cc0cd.cc.cd/" },
+  ];
+  for (const s of strategies) {
+    try {
+      const init = {
+        redirect: "follow",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          "Referer": s.referer,
+          "Accept": "*/*",
+        },
+      };
+      const r = await fetch(target, init);
+      if (!r.ok) continue;
+      const ct = (r.headers.get("content-type") || "").toLowerCase();
+      if (ct.includes("text/html") || ct.includes("html")) {
+        const html = await r.text();
+        const real = extractVideoUrl(html, target);
+        if (real) return await fetchM3u8Text(real);
+        continue;
+      }
+      const text = await r.text();
+      if (text.includes("#EXTM3U")) return text;
+      if (/\.(mp4|ts|flv)(\?|$)/i.test(target.split("?")[0])) return text;
+    } catch (_) { continue; }
+  }
+  return null;
+}
+
+function looksDomesticCdn(url) {
+  let host = "";
+  try { host = new URL(url).hostname.toLowerCase(); } catch (_) { return false; }
+  return host.includes("lzcdn") || host.includes("liangzi") || host.includes("uvjtih")
+    || host.includes("baofeng") || host.includes("fengbao") || host.includes("bfvvs")
+    || host.includes("maotai") || host.includes("mtzy") || host.includes("vodcnd")
+    || host.includes("wgslsw") || host.includes("qncdn") || host.includes("cdnd");
+}
+
+// 途播侧可见的源：本 Worker 数据每片仅单 url，直接返回（如需黑名单在此过滤）。
+function tuboSources(m) {
+  const srcs = (m.sources && m.sources.length)
+    ? m.sources
+    : (m.url ? [m.url] : []);
+  return srcs;
+}
+
+// 仅解析出真实可播放地址：直链流直接返回；播放页/分享页则服务端解析出内部 m3u8/mp4 后返回。
+// 仅做“解析”，不代理媒体——媒体交给客户端大陆网络直连（规避 worker 出口 IP 被分片 CDN 封禁）。
+async function resolvePlayUrl(target, depth = 0) {
+  if (!target || depth > 4) return null;
+  try {
+    const referer = extractBaseReferer(target);
+    const upstream = await fetch(target, {
+      redirect: "follow",
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": referer,
+        "Accept": "*/*",
+      },
+    });
+    if (!upstream.ok) return null;
+    const ct = (upstream.headers.get("content-type") || "").toLowerCase();
+    const isStream = ct.includes("mpegurl") || ct.includes("vnd.apple") || ct.includes("x-mpegurl")
+      || ct.includes("mp4") || /\.(m3u8|m3u|mp4|ts|flv)(\?|$)/i.test(target.split("?")[0]);
+    if (isStream) return target;
+    if (ct.includes("html") || ct.includes("text/plain")) {
+      const text = await upstream.text();
+      const real = extractVideoUrl(text, target);
+      if (real) return await resolvePlayUrl(real, depth + 1);
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
+// /Videos/{id}/stream?src=N  → 解析真实直链后，302 交客户端大陆网络直连（不再机房 IP 代取）
 async function streamProxy(data, delta, id, url) {
   const m = getById(id, data, delta);
   if (!m) return new Response("not found", { status: 404 });
   const srcIdx = parseInt(url.searchParams.get("src") || "0", 10) || 0;
-  const sources = m.sources && m.sources.length ? m.sources : (m.url ? [m.url] : []);
-  const target = sources[srcIdx] || sources[0];
-  if (!target) return new Response("no source", { status: 404 });
-  return proxyFetch(target, url.origin);
+  const sourcesRaw = (m.sources && m.sources.length)
+    ? m.sources
+    : (m.url ? [m.url] : []);
+  if (!sourcesRaw.length) return new Response("no source", { status: 404 });
+  const tryIdx = Math.min(srcIdx, sourcesRaw.length - 1);
+  const sources = tuboSources(m);
+  if (!sources.length) return new Response("no source for tubo", { status: 404 });
+  const order = [];
+  for (let i = tryIdx; i < sources.length; i++) order.push(i);
+  for (let i = 0; i < tryIdx; i++) order.push(i);
+
+  const origin = url.origin;
+  // 境外域名清单：境外源改走 /proxy 中转（分片经 CF 代取），解决国内"打不开"。
+  const proxyHosts = await loadProxyHosts();
+  for (const i of order) {
+    // resolvePlayUrl 解析直链/分享页；解析失败则退回原始地址
+    const real = (await resolvePlayUrl(sources[i])) || sources[i];
+    // 单文件直链（mp4/ts/flv）：境外域名走 /proxy，其余 302 客户端直连最快
+    if (/\.(mp4|ts|flv)(\?|$)/i.test(real.split("?")[0])) {
+      if (isOverseasHost(real, proxyHosts))
+        return new Response(null, { status: 302, headers: { "Location": origin + "/proxy?u=" + encodeURIComponent(real), "Access-Control-Allow-Origin": "*", "Cache-Control": "private, max-age=60" } });
+      return redirect302(real);
+    }
+    // m3u8：worker 取一次清单；境外源用 rewriteM3u8（分片走 /proxy），
+    // 其余保持客户端直连（省 CF 带宽、更流畅）。
+    const text = await fetchM3u8Text(real);
+    if (text && text.includes("#EXTM3U")) {
+      const overseas = isOverseasHost(real, proxyHosts);
+      return m3u8Response(overseas ? rewriteM3u8(text, real, origin) : clientDirectM3u8(text, real, origin));
+    }
+    // 该线路 worker 出口取不到清单（死链/过期分享页）：国内 CDN 直连通常能放 → 照旧 302；
+    // 否则继续试下一条线路，全失败才兜底 302。
+    if (looksDomesticCdn(real)) return redirect302(real);
+  }
+  // 所有线路 worker 出口都取不到清单 → 兜底 302 给客户端直连
+  return redirect302(sources[tryIdx]);
 }
 
 function proxyRoute(url) {

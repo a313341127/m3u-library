@@ -17,8 +17,10 @@
 import argparse
 import collections
 import concurrent.futures as cf
+import ipaddress
 import json
 import os
+import socket
 import sqlite3
 import ssl
 import sys
@@ -38,6 +40,70 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 _ctx = ssl.create_default_context()
 _ctx.check_hostname = False
 _ctx.verify_mode = ssl.CERT_NONE
+
+# ---------------------------------------------------------------------------
+# 国内视角修正（2026-12-12）
+# ---------------------------------------------------------------------------
+# 背景：体检在 GitHub Actions（海外机房）跑，direct=200 只代表"海外能直连"。
+# 大量聚合源站解析到境外 IP（如 209.142.71.101 / 198.13.x / 185.170.x），
+# 海外测 direct 永远是 200，但国内手机/车机根本连不上 -> 用户点了"打不开"。
+# 修正：对解析到境外 IP 的域名，direct 不可信，强制降级为 proxy（走 CF 中转）。
+# 判断依据：域名解析 IP 是否落在下面这些"中国大陆主要 IP 段"内。
+# 用 ipaddress 前缀匹配；列表以 /8~/12 粗粒度覆盖主流国内 ISP/CDN，
+# 宁可把个别国内小段误判为境外（走中转，慢但能播），也不放境外源冒充直连（打不开）。
+_CN_NETWORKS = [
+    ipaddress.ip_network(c) for c in (
+        # 中国电信 / 联通 / 移动 主要段
+        "1.0.1.0/24", "1.0.2.0/23", "1.0.8.0/21", "1.2.4.0/22", "1.8.0.0/16",
+        "14.0.0.0/8", "27.0.0.0/8", "36.0.0.0/8", "39.0.0.0/8", "42.0.0.0/8",
+        "49.0.0.0/8", "58.0.0.0/8", "59.0.0.0/8", "60.0.0.0/8", "61.0.0.0/8",
+        "110.0.0.0/8", "111.0.0.0/8", "112.0.0.0/8", "113.0.0.0/8", "114.0.0.0/8",
+        "115.0.0.0/8", "116.0.0.0/8", "117.0.0.0/8", "118.0.0.0/8", "119.0.0.0/8",
+        "120.0.0.0/8", "121.0.0.0/8", "122.0.0.0/8", "123.0.0.0/8", "124.0.0.0/8",
+        "125.0.0.0/8", "182.0.0.0/8", "183.0.0.0/8", "211.0.0.0/8", "218.0.0.0/8",
+        "219.0.0.0/8", "220.0.0.0/8", "221.0.0.0/8", "222.0.0.0/8", "223.0.0.0/8",
+        # 阿里云 / 腾讯云 / 百度云 / 华为云 等国内云 CDN
+        "47.0.0.0/8", "101.0.0.0/8", "106.0.0.0/8", "107.0.0.0/8", "129.0.0.0/8",
+        "139.0.0.0/8", "150.0.0.0/8", "152.0.0.0/8", "162.0.0.0/8", "180.0.0.0/8",
+        "116.0.0.0/8", "119.0.0.0/8", "124.0.0.0/8", "182.0.0.0/8",
+    )
+]
+# 这些域名特征本身就是国内可直连平台，跳过境外 IP 判断（避免误伤）
+_DOMESTIC_HINTS = ("qq.com", "iqiyi.com", "youku.com", "mgtv.com", "sohu.com",
+                   "bilibili.com", "b23.tv", "163.com", "126.net", "gtimg.com",
+                   ".cn", "aliyun", "upyun", "qncdn", "baofeng", "fengbao")
+
+_ip_cache = {}
+
+
+def _is_cn_host(host: str) -> bool:
+    """域名是否解析到中国大陆 IP。无法解析或非国内 IP 返回 False。
+    结果按域名缓存（同一次体检内复用）。"""
+    if host in _ip_cache:
+        return _ip_cache[host]
+    if any(k in host.lower() for k in _DOMESTIC_HINTS):
+        _ip_cache[host] = True
+        return True
+    result = False
+    try:
+        # host 可能带端口（如 101.66.194.205:9901），先剥掉端口
+        bare = host.split(":")[0] if not host.startswith("[") else host.split("]")[0] + "]"
+        try:
+            bare_ip = ipaddress.ip_address(bare)  # host 本身就是 IP
+            ips = {str(bare_ip)}
+        except ValueError:
+            infos = socket.getaddrinfo(host.split(":")[0], 443, socket.AF_INET)
+            ips = {x[4][0] for x in infos}
+        # 只要有一个 IP 在国内段，就认为国内可达（CDN 多线）
+        for ip in ips:
+            addr = ipaddress.ip_address(ip)
+            if any(addr in net for net in _CN_NETWORKS):
+                result = True
+                break
+    except Exception:
+        result = False
+    _ip_cache[host] = result
+    return result
 
 
 def _opener(use_local_proxy: bool):
@@ -85,11 +151,26 @@ def probe_host(host, urls):
         res["proxy"] = st if is_ok(st) or res["proxy"] is None else res["proxy"]
         if all(is_ok(v) for v in res.values() if v is not None) and is_ok(res["direct"]):
             break
-    # 只要任一方式可用即视为可播
-    res["ok"] = any(is_ok(v) for v in (res["direct"], res["refer"], res["proxy"]))
-    res["best"] = ("direct" if is_ok(res["direct"]) else
-                   "refer" if is_ok(res["refer"]) else
-                   "proxy" if is_ok(res["proxy"]) else "none")
+    # 国内视角修正：体检在海外 CI 跑，direct=200 只代表"海外能直连"。
+    # 境外 IP 域名（如 209.142.71.101）国内手机/车机连不上 -> 用户点了"打不开"。
+    # 这类域名的 direct 不可信：proxy 可达则降级为 proxy（走 CF 中转，能播），
+    # proxy 也不可达则整条标死，避免被当成"最优线路"选进 best.m3u。
+    cn = _is_cn_host(host)
+    res["cn"] = cn
+    if not cn:
+        res["overseas"] = True
+        if is_ok(res["direct"]):
+            res["direct"] = "overseas"  # 海外直连假象，不作数
+        usable = [v for v in (res["refer"], res["proxy"]) if is_ok(v)]
+        # 境外域名只认 refer/proxy（经中转），不认 direct
+        res["ok"] = bool(usable)
+        res["best"] = ("refer" if is_ok(res["refer"]) else
+                       "proxy" if is_ok(res["proxy"]) else "none")
+    else:
+        res["ok"] = any(is_ok(v) for v in (res["direct"], res["refer"], res["proxy"]))
+        res["best"] = ("direct" if is_ok(res["direct"]) else
+                       "refer" if is_ok(res["refer"]) else
+                       "proxy" if is_ok(res["proxy"]) else "none")
     return host, res
 
 
@@ -160,6 +241,17 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     print("写入 %s" % OUT)
+
+    # 境外域名清单（供部署期写入 output/proxy_hosts.json，worker 据此改走中转）。
+    # 只列 overseas=True 且 proxy 可用的域名——这些域名 direct 是海外假象，
+    # 国内客户端必须经 CF /proxy 才能播。worker 每次播放读这份清单判断。
+    overseas = sorted(h for h, v in out.items()
+                      if v.get("overseas") and is_ok(v.get("proxy")))
+    ov_path = os.path.join(ROOT, "data", "proxy_hosts.json")
+    with open(ov_path, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": payload["updated_at"], "hosts": overseas}, f,
+                  ensure_ascii=False, indent=1)
+    print("写入 %s（境外需中转域名 %d 个）" % (ov_path, len(overseas)))
     print("可用域名 %d/%d，覆盖地址 %d/%d (%.1f%%)"
           % (ok, len(out), covered, total, 100.0 * covered / max(total, 1)))
     return 0
