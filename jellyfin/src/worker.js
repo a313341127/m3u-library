@@ -558,7 +558,28 @@ function clientDirectM3u8(text, base, origin) {
 
 // 取一次 m3u8 清单文本（小文件，worker 取一次即可；分片由客户端直连）。
 // 兼容分享/播放页：遇到 html 自动解析出内部 m3u8 再递归。
+//
+// 直播轮询缓存：直播客户端每 ~5s 重新拉一次清单（同一 stream URL）。不缓存的话
+// 每次轮询都要 resolvePlayUrl + fetchM3u8Text（2~5 次上游请求），轮询延迟直接
+// 变成播放卡顿。短 TTL 缓存：命中时零上游请求。对 VOD（播放列表静态）也无害。
+const PLAYLIST_CACHE = new Map(); // url -> { text, ts }
+const PLAYLIST_CACHE_TTL = 3000;
+
+function playlistCacheGet(url) {
+  const hit = PLAYLIST_CACHE.get(url);
+  if (hit && Date.now() - hit.ts < PLAYLIST_CACHE_TTL) return hit.text;
+  if (hit) PLAYLIST_CACHE.delete(url);
+  return null;
+}
+
+function playlistCachePut(url, text) {
+  if (PLAYLIST_CACHE.size > 200) PLAYLIST_CACHE.delete(PLAYLIST_CACHE.keys().next().value);
+  PLAYLIST_CACHE.set(url, { text, ts: Date.now() });
+}
+
 async function fetchM3u8Text(target) {
+  const cached = playlistCacheGet("m3u8|" + target);
+  if (cached !== null) return cached;
   const ownRef = extractBaseReferer(target);
   const strategies = [
     { referer: ownRef },
@@ -586,8 +607,10 @@ async function fetchM3u8Text(target) {
         continue;
       }
       const text = await r.text();
-      if (text.includes("#EXTM3U")) return text;
-      if (/\.(mp4|ts|flv)(\?|$)/i.test(target.split("?")[0])) return text;
+      if (text.includes("#EXTM3U") || /\.(mp4|ts|flv)(\?|$)/i.test(target.split("?")[0])) {
+        playlistCachePut("m3u8|" + target, text);
+        return text;
+      }
     } catch (_) { continue; }
   }
   return null;
@@ -660,8 +683,14 @@ async function streamProxy(delta, ctx, id, url) {
   // 境外域名清单：境外源改走 /proxy 中转（分片经 CF 代取），解决国内"打不开"。
   const proxyHosts = await loadProxyHosts();
   for (const i of order) {
-    // resolvePlayUrl 解析直链/分享页；解析失败则退回原始地址
-    const real = (await resolvePlayUrl(sources[i])) || sources[i];
+    // resolvePlayUrl 解析直链/分享页；解析失败则退回原始地址。
+    // 解析结果短 TTL 缓存：直播轮询同一 source 反复解析是卡顿主因之一。
+    const srcKey = "resolve|" + sources[i];
+    let real = playlistCacheGet(srcKey);
+    if (real === null) {
+      real = (await resolvePlayUrl(sources[i])) || sources[i];
+      playlistCachePut(srcKey, real);
+    }
     // 单文件直链（mp4/ts/flv）：境外域名走 /proxy，其余 302 客户端直连最快
     if (/\.(mp4|ts|flv)(\?|$)/i.test(real.split("?")[0])) {
       if (isOverseasHost(real, proxyHosts))
