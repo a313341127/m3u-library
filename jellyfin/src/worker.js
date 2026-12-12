@@ -8,7 +8,26 @@
 // KV_DELTA），本 Worker 运行时读取并与静态基库合并——基库优先（含全量线路），
 // 基库没有的（本轮新增、尚未进静态库）走 KV 增量，实现新片实时可见、无需等 Pages 构建。
 
-const DATA_URL = "https://production.qinjin.pages.dev/api/movies.json?v=20261026";
+// 统一库清单（五分类：电影/剧集/综艺/动漫/直播），含每类分页/索引/搜索文件名。
+// 不再整体加载 movies.json（旧版仅电影 1.2 万条、视图按地区），改为按需读分页文件，
+// 全库 23 万+ 条目也能在 128MiB 内存墙内服务，影视墙按分类展示。
+const MANIFEST_URL = "https://production.qinjin.pages.dev/api/all.json?v=20261212";
+const PAGES_BASE = "https://production.qinjin.pages.dev/api/";
+let MANIFEST = null;
+const IDX = {};               // cat -> 有序 id 数组（getById 二分定位用）
+const PAGE_CACHE = new Map(); // "cat|p|tp" -> movies[]（LRU）
+const SEARCH_CACHE = { cat: null, txt: null }; // 只留最近 1 个搜索索引（省内存）
+const PAGE_CACHE_MAX = 30;
+// 五分类视图（顺序 = 途播/APTV 影视墙展示顺序）
+const CATALOGS = [
+  ["movie", "电影"],
+  ["tv", "剧集"],
+  ["variety", "综艺"],
+  ["anime", "动漫"],
+  ["live", "直播"],
+];
+// 条目 id 前缀 -> 分类（all.json 生成规则：m_/l_/t_/v_/a_）
+const PREFIX2CAT = { m: "movie", l: "live", t: "tv", v: "variety", a: "anime" };
 // 境外域名中转清单（体检产出，部署在 Pages 上）。这些域名解析到境外 IP，
 // 国内手机/车机直连不上；其 m3u8 分片必须走本 Worker 的 /proxy 才能播。
 const PROXY_HOSTS_URL = "https://production.qinjin.pages.dev/proxy_hosts.json";
@@ -48,43 +67,71 @@ function isOverseasHost(url, hosts) {
   } catch (_) { return false; }
 }
 
-const REGION_ORDER = [
-  "中国大陆", "香港", "台湾", "美国", "日本", "韩国",
-  "英国", "印度", "泰国", "欧美", "其他",
-];
-
 // 增量层内存安全上限：仅加载最近若干轮、最多若干条，避免逼近 Worker 128MiB 内存墙。
 // （KV 侧由 sync_delta_kv.py 控制 16 轮保留 + 6h 部署闸门 --clear；Worker 侧只取窗口内最新增量）
 const DELTA_MAX_ROUNDS = 6;
 const DELTA_MAX_ITEMS = 6000;
 
-let CACHE = null;
 let DELTA = null; // { byId: Map<id, movie>, list: [movie] }（增量，新→旧）
 
-// 拉基库数据：优先用 Cloudflare 边缘 Cache（1h），避免每次冷启动重拉
-async function loadData(ctx) {
-  if (CACHE && CACHE.movies) return CACHE;
+// ===== 统一库按需加载层 =====
+// manifest（all.json）很小（~35KB），边缘缓存 1h；idx / 分页 / 搜索索引全部按需拉取。
+function manifestVersion(mf) {
+  return (mf && mf.updated) ? String(mf.updated).replace(/\D/g, "").slice(0, 14) : "0";
+}
+
+async function loadManifest(ctx) {
+  if (MANIFEST) return MANIFEST;
   const cache = caches.default;
-  let res = await cache.match(DATA_URL);
-  let json;
+  let res = await cache.match(MANIFEST_URL);
   if (!res) {
-    res = await fetch(DATA_URL, { cf: { cacheTtl: 3600 } });
-    json = await res.clone().json();
-    const cached = new Response(res.body, res);
-    cached.headers.set("Cache-Control", "max-age=3600");
-    if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(DATA_URL, cached.clone()));
-    else await cache.put(DATA_URL, cached.clone());
+    res = await fetch(MANIFEST_URL, { cf: { cacheTtl: 3600 } });
+    if (!res.ok) throw new Error("manifest fetch " + res.status);
+    const text = await res.text();
+    const cached = new Response(text, { headers: { "Cache-Control": "max-age=3600" } });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(MANIFEST_URL, cached));
+    MANIFEST = JSON.parse(text);
   } else {
-    json = await res.json();
+    MANIFEST = await res.json();
   }
-  const regions = new Set();
-  for (const m of json.movies) regions.add(m.region || "其他");
-  const ordered = REGION_ORDER.filter((r) => regions.has(r));
-  const extra = [...regions].filter((r) => !REGION_ORDER.includes(r));
-  json.regions = ordered.concat(extra);
-  json.byId = new Map(json.movies.map((m) => [m.id, m]));
-  CACHE = json;
-  return CACHE;
+  return MANIFEST;
+}
+
+// 分类 id 索引：Map(id -> 位置)。注意 idx 的 id 是热度序不是字典序，
+// 不能二分（与 output/_worker.js 同一实现）。
+async function loadIdx(cat, ctx) {
+  if (IDX[cat]) return IDX[cat];
+  const mf = await loadManifest(ctx);
+  const entry = (mf.cats && mf.cats[cat]) || null;
+  if (!entry || !entry.idx) return null;
+  const res = await fetch(PAGES_BASE + entry.idx + "?v=" + manifestVersion(mf), { cf: { cacheTtl: 21600 } });
+  if (!res.ok) return null;
+  const j = await res.json();
+  IDX[cat] = {
+    pos: new Map(j.ids.map((id, i) => [id, i])),
+    pageSize: j.pageSize || (entry.pageSize || 300),
+  };
+  return IDX[cat];
+}
+
+// 读一个分页文件（tp=途播可播分页用于浏览；全量分页用于按 id 定位）。模块内 LRU。
+async function loadPage(cat, p, tp, ctx) {
+  const key = cat + "|" + p + "|" + (tp ? 1 : 0);
+  const hit = PAGE_CACHE.get(key);
+  if (hit) { PAGE_CACHE.delete(key); PAGE_CACHE.set(key, hit); return hit; }
+  const mf = await loadManifest(ctx);
+  const entry = (mf.cats && mf.cats[cat]) || null;
+  const list = tp ? (entry && entry.tpPageFiles) : (entry && entry.pageFiles);
+  if (!list || p < 0 || p >= list.length) return [];
+  const res = await fetch(PAGES_BASE + list[p] + "?v=" + manifestVersion(mf), { cf: { cacheTtl: 3600 } });
+  if (!res.ok) return [];
+  const j = await res.json();
+  const movies = (j && j.movies) || [];
+  if (PAGE_CACHE.size >= PAGE_CACHE_MAX) {
+    PAGE_CACHE.delete(PAGE_CACHE.keys().next().value);
+  }
+  PAGE_CACHE.set(key, movies);
+  return movies;
 }
 
 // 拉增量（KV_DELTA）：读 manifest → 倒序取最近若干轮的分片 → 拼成 byId + 列表
@@ -127,11 +174,20 @@ async function loadDelta(env) {
   return DELTA;
 }
 
-// 基库优先，增量兜底（增量版可能只含新增线路，故基库优先避免源不全）
-function getById(id, data, delta) {
-  if (data && data.byId.has(id)) return data.byId.get(id);
+// 增量优先（最新线路），基库按 id 前缀定位分类 → idx 二分 → 全量分页还原。
+// 全库 23 万+ 条目都走这条路（不再有整体加载的基库 map）。
+async function getById(id, delta, ctx) {
   if (delta && delta.byId.has(id)) return delta.byId.get(id);
-  return null;
+  const cat = PREFIX2CAT[(id || " ")[0]];
+  if (!cat) return null;
+  let idx;
+  try { idx = await loadIdx(cat, ctx); } catch (_) { return null; }
+  if (!idx || !idx.pos) return null;
+  const pos = idx.pos.get(id);
+  if (pos === undefined) return null;
+  const p = Math.floor(pos / idx.pageSize);
+  const movies = await loadPage(cat, p, false, ctx);
+  return movies.find((x) => x.id === id) || null;
 }
 
 function json(obj, status = 200) {
@@ -189,65 +245,113 @@ function toDto(m) {
   };
 }
 
-function views(data) {
-  const items = data.regions.map((r) => ({
-    Id: "view_" + r,
-    Name: "电影-" + r,
+// 五分类视图（电影/剧集/综艺/动漫/直播）。旧的 view_ 地区视图不再返回；
+// 客户端缓存的旧 ParentId 在 itemsList 里一律回落到电影分类。
+async function views(ctx) {
+  let mf = null;
+  try { mf = await loadManifest(ctx); } catch (_) {}
+  const cats = (mf && mf.cats) || {};
+  const items = CATALOGS.map(([cat, label]) => ({
+    Id: "cat_" + cat,
+    Name: label,
     Type: "CollectionFolder",
     CollectionType: "movies",
+    ChildCount: (cats[cat] && cats[cat].tpCount) || 0,
     ImageTags: {},
     ServerId: "c0a8f7e2-1b3c-4d5e-9f0a-2b6c4d8e1f02",
   }));
   return { Items: items, TotalRecordCount: items.length };
 }
 
-function itemsList(data, url, delta) {
-  const parentId = url.searchParams.get("ParentId");
-  const region =
-    parentId && parentId.startsWith("view_") ? parentId.slice(5) : null;
-  // 基库（按地区过滤）
-  let baseItems = data.movies.filter(
-    (m) => !region || (m.region || "其他") === region
-  );
-  // 增量（新→旧，按地区过滤），与基库去重（同 id 用增量版，避免重复）
-  let deltaItems = delta
-    ? delta.list.filter((m) => !region || (m.region || "其他") === region)
+// 分类列表：按需读「途播可播」分页（生成期预排序+预过滤），单次请求只拉 1~2 个分页文件。
+// 增量条目排最前；StartIndex/Limit 按位置直接换算分页，TotalRecordCount = 增量 + tpCount。
+async function itemsList(url, delta, ctx) {
+  const searchTerm = (url.searchParams.get("searchTerm") || "").trim();
+  if (searchTerm) return searchItems(searchTerm, delta, ctx);
+  const parentId = url.searchParams.get("ParentId") || "";
+  let cat = null;
+  if (parentId.startsWith("cat_") && CATALOGS.some(([k]) => k === parentId.slice(4))) {
+    cat = parentId.slice(4);
+  }
+  if (!cat) cat = "movie"; // 无 ParentId / 旧 view_* 一律回落电影分类
+
+  const mf = await loadManifest(ctx);
+  const entry = (mf.cats && mf.cats[cat]) || {};
+  const ps = entry.pageSize || 300;
+  const tpCount = entry.tpCount || 0;
+  const deltaItems = delta
+    ? delta.list.filter((m) => PREFIX2CAT[(m.id || " ")[0]] === cat)
     : [];
-  const deltaIds = new Set(deltaItems.map((m) => m.id));
-  let items = deltaItems.concat(baseItems.filter((m) => !deltaIds.has(m.id)));
 
-  const sortBy = (url.searchParams.get("SortBy") || "ProductionYear").split(",")[0];
-  const sortOrder = (url.searchParams.get("SortOrder") || "Descending").toLowerCase();
-  const dir = sortOrder === "ascending" ? 1 : -1;
-  items.sort((a, b) => {
-    let av, bv;
-    if (sortBy === "SortName") {
-      av = a.sort || "";
-      bv = b.sort || "";
-      return av < bv ? -1 * dir : av > bv ? 1 * dir : 0;
-    } else if (sortBy === "DateCreated" || sortBy === "DatePlayed") {
-      av = a.pop || 0;
-      bv = b.pop || 0;
+  const start = Math.max(0, parseInt(url.searchParams.get("StartIndex") || "0", 10) || 0);
+  const limit = Math.max(1, Math.min(parseInt(url.searchParams.get("Limit") || "60", 10) || 60, 300));
+  const out = [];
+  const needPages = new Map(); // p -> [页内偏移,...]（Map 保持插入序，跨页天然保序）
+  for (let pos = start; pos < start + limit; pos++) {
+    if (pos < deltaItems.length) { out.push(deltaItems[pos]); continue; }
+    const b = pos - deltaItems.length;
+    if (b >= tpCount) break;
+    const p = Math.floor(b / ps);
+    if (!needPages.has(p)) needPages.set(p, []);
+    needPages.get(p).push(b - p * ps);
+  }
+  for (const [p, offs] of needPages) {
+    const movies = await loadPage(cat, p, true, ctx);
+    for (const o of offs) if (movies[o]) out.push(movies[o]);
+  }
+  return { Items: out.map(toDto), TotalRecordCount: deltaItems.length + tpCount };
+}
+
+// 搜索：生成期索引 search_{cat}.txt（每行 id\tyear\tname\tlow），纯文本扫描。
+// 单次调用 = 清单 + ≤5 个索引文本 + ≤40 个分页还原，控制在 Worker 子请求上限内。
+const SEARCH_MAX_HITS = 200;
+const SEARCH_MAX_RESOLVE = 40;
+async function searchItems(term, delta, ctx) {
+  const q = term.toLowerCase();
+  const mf = await loadManifest(ctx);
+  const cats = (mf && mf.cats) || {};
+  const hitIds = [];
+  for (const [cat] of CATALOGS) {
+    const fname = cats[cat] && cats[cat].search;
+    if (!fname) continue;
+    let txt = null;
+    if (SEARCH_CACHE.cat === cat && SEARCH_CACHE.txt) {
+      txt = SEARCH_CACHE.txt;
     } else {
-      av = a.year || 0;
-      bv = b.year || 0;
+      try {
+        const res = await fetch(PAGES_BASE + fname + "?v=" + manifestVersion(mf), { cf: { cacheTtl: 21600 } });
+        if (!res.ok) continue;
+        txt = await res.text();
+        SEARCH_CACHE.cat = cat;
+        SEARCH_CACHE.txt = txt;
+      } catch (_) { continue; }
     }
-    return av < bv ? -1 * dir : av > bv ? 1 * dir : 0;
-  });
-
-  const start = parseInt(url.searchParams.get("StartIndex") || "0", 10);
-  const limit = parseInt(url.searchParams.get("Limit") || "60", 10);
-  const page = items.slice(start, start + limit);
-  return {
-    Items: page.map(toDto),
-    TotalRecordCount: items.length,
-  };
+    for (const line of txt.split("\n")) {
+      const t1 = line.indexOf("\t");
+      if (t1 <= 0) continue;
+      const tLast = line.lastIndexOf("\t");
+      const id = line.slice(0, t1);
+      const low = tLast > t1 ? line.slice(tLast + 1) : "";
+      if (low.indexOf(q) >= 0) {
+        hitIds.push(id);
+        if (hitIds.length >= SEARCH_MAX_HITS) break;
+      }
+    }
+    if (hitIds.length >= SEARCH_MAX_HITS) break;
+  }
+  const out = [];
+  for (const id of hitIds) {
+    if (out.length >= SEARCH_MAX_RESOLVE) break;
+    const m = await getById(id, delta, ctx);
+    if (m) out.push(toDto(m));
+  }
+  return { Items: out, TotalRecordCount: out.length };
 }
 
 // 海报：Worker 流式代取外部图床（不缓冲，避开 Workers 资源限制），
 // Referer 用请求方域名动态生成，避免换域名后防盗链失效。
-async function imagePrimary(data, delta, id, origin) {
-  const m = getById(id, data, delta);
+async function imagePrimary(delta, ctx, id, origin) {
+  const m = await getById(id, delta, ctx);
   if (!m || !m.cover) return new Response("no cover", { status: 404 });
   try {
     const upstream = await fetch(m.cover, {
@@ -537,8 +641,8 @@ async function resolvePlayUrl(target, depth = 0) {
 }
 
 // /Videos/{id}/stream?src=N  → 解析真实直链后，302 交客户端大陆网络直连（不再机房 IP 代取）
-async function streamProxy(data, delta, id, url) {
-  const m = getById(id, data, delta);
+async function streamProxy(delta, ctx, id, url) {
+  const m = await getById(id, delta, ctx);
   if (!m) return new Response("not found", { status: 404 });
   const srcIdx = parseInt(url.searchParams.get("src") || "0", 10) || 0;
   const sourcesRaw = (m.sources && m.sources.length)
@@ -607,8 +711,11 @@ function makeStreams() {
   ];
 }
 
-function playbackInfo(data, delta, id, origin) {
-  const m = getById(id, data, delta);
+function playbackInfo(delta, ctx, id, origin) {
+  return getById(id, delta, ctx).then((m) => _playbackInfo(m, id, origin));
+}
+
+async function _playbackInfo(m, id, origin) {
   if (!m) return json({ MediaSources: [] }, 404);
   const sources = (m.sources && m.sources.length)
     ? m.sources
@@ -669,7 +776,6 @@ export default {
     let p = url.pathname;
     if (/^\/emby(\/|$)/i.test(p)) p = p.slice(5) || "/";
     try {
-      const data = await loadData(ctx);
       const delta = await loadDelta(env);
 
       if (p === "/System/Info/Public" || p === "/System/Info")
@@ -706,33 +812,33 @@ export default {
       if (p === "/Users/Me" || /^\/Users\/[^\/]+$/.test(p))
         return json(userObject());
 
-      if (p.endsWith("/Views")) return json(views(data));
+      if (p.endsWith("/Views")) return json(await views(ctx));
 
       let m = p.match(/^\/Users\/[^\/]+\/Items\/([^\/]+)$/);
-      if (m) { const it = getById(m[1], data, delta); return json(it ? toDto(it) : {}); }
+      if (m) { const it = await getById(m[1], delta, ctx); return json(it ? toDto(it) : {}); }
       m = p.match(/^\/Items\/([^\/]+)\/Images\/Primary/);
-      if (m) return imagePrimary(data, delta, m[1], url.origin);
+      if (m) return imagePrimary(delta, ctx, m[1], url.origin);
       m = p.match(/^\/Items\/([^\/]+)\/(Similar|Intros)/);
       if (m) return json({ Items: [], TotalRecordCount: 0 });
       m = p.match(/^\/Items\/([^\/]+)\/Download/);
-      if (m) return streamProxy(data, delta, m[1], url);
+      if (m) return streamProxy(delta, ctx, m[1], url);
       m = p.match(/^\/Items\/([^\/]+)\/PlaybackInfo/);
-      if (m) return playbackInfo(data, delta, m[1], url.origin);
+      if (m) return playbackInfo(delta, ctx, m[1], url.origin);
       // AutoOpenLiveStream=true 时部分客户端会调 LiveStreams/Open 打开流
       if (/^\/LiveStreams\/Open/i.test(p)) {
         const lsId = url.searchParams.get("Id") || url.searchParams.get("MediaSourceId") || "";
-        return playbackInfo(data, delta, lsId.split("-")[0], url.origin);
+        return playbackInfo(delta, ctx, lsId.split("-")[0], url.origin);
       }
       // 播放：途播会请求 /Videos/{id}/stream（或带 src 参数切换线路）
       m = p.match(/^\/Videos\/([^\/]+)(\/stream)?/);
-      if (m) return streamProxy(data, delta, m[1], url);
+      if (m) return streamProxy(delta, ctx, m[1], url);
       m = p.match(/^\/Items\/([^\/]+)$/);
       if (m) {
-        const it = getById(m[1], data, delta);
+        const it = await getById(m[1], delta, ctx);
         return it ? json(toDto(it)) : json({ error: "not found" }, 404);
       }
 
-      if (p.endsWith("/Items")) return json(itemsList(data, url, delta));
+      if (p.endsWith("/Items")) return json(await itemsList(url, delta, ctx));
 
       return json({ error: "not found", path: p }, 404);
     } catch (e) {
