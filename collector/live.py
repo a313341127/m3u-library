@@ -89,6 +89,14 @@ _DROP_GROUP_WORDS = (
 )
 
 
+def _url_port(url: str):
+    """取播放地址的 host 端口；解析失败返回 None"""
+    try:
+        return urlparse(url).port
+    except ValueError:
+        return None
+
+
 def classify_channel(name: str, group: str) -> Optional[str]:
     """归入 cctv/satellite/local/hmt，不在这四类的返回 None（丢弃）"""
     text = f"{group}|{name}"
@@ -259,8 +267,17 @@ def collect_live() -> dict:
             key = f"{cat}|{name}"
             ch = channels.setdefault(key, {
                 "name": name, "display": raw_name, "category": cat,
-                "logo": it["logo"], "urls": {},
+                "logo": it["logo"], "urls": {}, "blocked": {},
             })
+            # 端口黑名单（:82/:98 等串台高发节点）：不进主线路，仅存入
+            # blocked 池，供归零保护降级保留 1 条，避免频道直接消失。
+            if _url_port(url) in config.LIVE_PORT_BLACKLIST:
+                if url not in ch["blocked"]:
+                    ch["blocked"][url] = {"source": sname, "order": order}
+                    if not ch["logo"] and it["logo"]:
+                        ch["logo"] = it["logo"]
+                order += 1
+                continue
             if url not in ch["urls"]:
                 ch["urls"][url] = {"source": sname, "order": order}
                 if not ch["logo"] and it["logo"]:
@@ -269,6 +286,18 @@ def collect_live() -> dict:
         print(f"[OK] 直播源 {sname}: 解析 {len(items)} 条，累计频道 {len(channels)}")
 
     stats["kept"] = len(channels)
+    # 注入央视官方/准官方源（最高优先级首播，guovin 作备胎）。
+    # 这些源不参与"按延迟择优"的降级，排序时由 source 优先级强制置顶。
+    for key, ch in channels.items():
+        if ch["category"] != "cctv":
+            continue
+        official = config.CCTV_OFFICIAL.get(ch["name"])
+        if official:
+            _off_urls = official if isinstance(official, list) else [official]
+            for _i, _u in enumerate(_off_urls):
+                if _u not in ch["urls"]:
+                    ch["urls"][_u] = {"source": config.CCTV_OFFICIAL_SOURCE,
+                                      "order": -1 - _i}
     if not channels:
         print("[警告] 没有可用直播频道，跳过入库（保留旧数据）")
         return stats
@@ -287,16 +316,41 @@ def collect_live() -> dict:
     for key, ch in channels.items():
         ranked = sorted(
             ch["urls"].items(),
-            key=lambda kv: (latencies.get(kv[0]) is None,
+            key=lambda kv: (0 if kv[1]["source"] == config.CCTV_OFFICIAL_SOURCE else 1,
+                            latencies.get(kv[0]) is None,
                             latencies.get(kv[0]) or 10**6,
                             kv[1]["order"]),
         )
-        for url, meta in ranked[: config.LIVE_KEEP_PER_CHANNEL]:
+        # 央视频道：只保留官方/运营商直连源，绝不回退 guovin 等（购物台）。
+        # 仅当没有任何官方源时（异常）才退回到其他源，避免频道消失。
+        cntv_lines = [kv for kv in ranked
+                      if kv[1]["source"] == config.CCTV_OFFICIAL_SOURCE]
+        if ch["category"] == "cctv":
+            picked = cntv_lines if cntv_lines else ranked[: config.LIVE_KEEP_PER_CHANNEL]
+        else:
+            other_lines = [kv for kv in ranked
+                           if kv[1]["source"] != config.CCTV_OFFICIAL_SOURCE]
+            picked = cntv_lines + other_lines[: max(
+                0, config.LIVE_KEEP_PER_CHANNEL - len(cntv_lines))]
+        for url, meta in picked:
             rows.append({
                 "name": ch["name"], "display": ch["display"],
                 "category": ch["category"], "logo": ch["logo"],
                 "url": url, "latency": latencies.get(url) or 0,
                 "source": meta["source"], "updated_at": now,
+            })
+        # 归零保护：过滤后该频道无任何线路，从 blocked 池降级保留 1 条，
+        # 防止拉黑端口黑名单后某些小频道直接消失（内容可能仍串台，但至少可播）。
+        if not picked and ch.get("blocked"):
+            burl, bmeta = min(
+                ch["blocked"].items(),
+                key=lambda kv: (latencies.get(kv[0]) or 10**6, kv[1]["order"]),
+            )
+            rows.append({
+                "name": ch["name"], "display": ch["display"],
+                "category": ch["category"], "logo": ch["logo"],
+                "url": burl, "latency": 0,
+                "source": bmeta["source"], "updated_at": now,
             })
 
     # 4) 全量替换入库
@@ -332,6 +386,7 @@ def list_live() -> List[dict]:
     order = {c: i for i, c in enumerate(config.LIVE_CATEGORY_ORDER)}
     rows.sort(key=lambda r: (order.get(r["category"], 99),
                              channel_sort_key(r["category"], r["name"]),
+                             0 if r["source"] == config.CCTV_OFFICIAL_SOURCE else 1,
                              r["latency"] or 10**6))
     return rows
 
