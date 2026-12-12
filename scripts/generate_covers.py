@@ -602,6 +602,34 @@ def generate_live_card_covers():
         img.save(out_path, "JPEG", quality=92)
         count += 1
 
+        # 竖版卡（600x900, 2:3）：APTV 等 Jellyfin 客户端的直播卡片是竖版，
+        # 横版图会被裁切得只剩 logo 中段（用户反馈"封面尺寸不对"）。
+        # 竖版卡把 logo 等比居中 + 频道名，比例与客户端卡片一致，显示完整。
+        PW, PH = 600, 900
+        pimg = Image.new("RGB", (PW, PH), hex_to_rgb(c1))
+        pdraw = ImageDraw.Draw(pimg)
+        linear_gradient(pdraw, PW, PH, c1, c2, angle=145)
+        pgrain = overlay()
+        draw_noise_texture(ImageDraw.Draw(pgrain), PW, PH, "#FFFFFF", 6, seed=hash(ch_id) % 100000)
+        pimg = Image.alpha_composite(pimg.convert("RGBA"), pgrain).convert("RGB")
+
+        plogo = Image.open(logo_path).convert("RGBA")
+        plogo.thumbnail((400, 400), Image.Resampling.LANCZOS)
+        lw, lh = plogo.size
+        pimg.paste(plogo, ((PW - lw) // 2, (PH - lh) // 2 - 60), plogo)
+        try:
+            pname_font = ImageFont.truetype(FONT_REG, 40)
+            bbox = pdraw.textbbox((0, 0), display, font=pname_font)
+            tw = bbox[2] - bbox[0]
+            pimg = Image.alpha_composite(pimg.convert("RGBA"),
+                Image.new("RGBA", (PW, PH), (0, 0, 0, 0))).convert("RGB")
+            pd2 = ImageDraw.Draw(pimg)
+            pd2.rectangle([0, PH - 140, PW, PH], fill=(0, 0, 0, 80))
+            pd2.text(((PW - tw) // 2, PH - 110), display, fill="#FFFFFF", font=pname_font)
+        except Exception:
+            pass
+        pimg.save(os.path.join(out_dir, ch_id + "_cardp.jpg"), "JPEG", quality=92)
+
     print("直播卡片封面生成完成: %d 个频道" % count)
 
 
