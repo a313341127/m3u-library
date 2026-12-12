@@ -115,6 +115,46 @@ def _load_live_probe() -> dict:
 _LIVE_PROBE = None
 
 
+# VOD 主机国内实测速率（scripts/probe_vod_hosts.py 产出）。CI(境外)测速认为快的
+# 主机，国内实际可能只有 ~90KB/s（如 hn.bfvvs.com 清单挂国内 CDN、分片走海外
+# 142.248.x），曾以 194/300 占据热门电影首线路 —— 「影视一直卡」的根因。
+# 本表按主机的国内稳态吞吐排序：实测快 > 实测中等 > 未测 > 实测慢 > 实测死。
+# 只排序不剔除（避免境外体检误杀重演），未测主机保持 CI 原顺序。
+def _load_vod_speed() -> dict:
+    global _VOD_SPEED
+    if _VOD_SPEED is None:
+        try:
+            with open(os.path.join(ROOT, "data", "vod_host_speed.json"), encoding="utf-8") as f:
+                _VOD_SPEED = json.load(f).get("hosts", {}) or {}
+        except Exception:
+            _VOD_SPEED = {}
+    return _VOD_SPEED
+
+
+_VOD_SPEED = None
+
+
+def _host_speed_class(url_: str) -> int:
+    """主机速率档：实测快(0) > 实测中(1) > 未测(2) > 实测慢(3) > 实测死(4)。"""
+    hosts = _load_vod_speed()
+    if not hosts:
+        return 2
+    nl = (urlparse(url_).netloc or "").lower()
+    rec = hosts.get(nl)
+    if rec is None:
+        return 2
+    if rec.get("status") != "ok":
+        return 4
+    kb = rec.get("kb") or 0
+    fast = 400
+    mid = 150
+    if kb >= fast:
+        return 0
+    if kb >= mid:
+        return 1
+    return 3
+
+
 def _netloc_is_cn(url_: str) -> bool:
     """netloc 是否为国内 IP/域名。优先体检表 cn 字段，IP 内联判断，域名不解析
     （CI 里 DNS 解析慢且不可靠）。"""
@@ -224,21 +264,25 @@ def build_live(prefix: str) -> list:
         rec = merged[key]
         # 直播线路：不做体检剔除（CI 境外体检对国内源结论不可信，误杀导致频道
         # 整条消失——CCTV1/6 事故根因）。改为「国内视角排序 + 全死频道丢弃」：
-        #   运营商源(0) > 本机实测可播(1) > 国内段(2) > 未探测(3) > 本机实测不可达(4)
-        # 稳定排序保持测速优选顺序；全死频道（本机探测全 False）丢弃，避免"点开必打不开"。
+        #   运营商源(0) > 实测可播且国内(1) > 国内段未测(2) > 实测可播但境外(3)
+        #   > 未测境外(4) > 本机实测不可达(5)
+        # 107.150.60.122 这类重定向型境外源本机"可连"但吞吐只有 ~100KB/s（
+        # 稳态卡顿主因），必须排在任何国内候选之后；稳定排序保持测速优选顺序。
+        # 全死频道（本机探测全 False）丢弃，避免"点开必打不开"。
         probe = _load_live_probe()
         def _lrank(u):
             netloc = urlparse(u).netloc.lower()
             if _op_netloc and netloc == _op_netloc:
                 return 0
+            cn = _netloc_is_cn(u)
             p = probe.get(u)
             if p is True:
-                return 1
-            if _netloc_is_cn(u):
+                return 1 if cn else 3
+            if cn:
                 return 2
             if p is False:
-                return 4
-            return 3
+                return 5
+            return 4
         sources = rec.pop("sources")
         sources.sort(key=_lrank)
         if probe and all(probe.get(u) is False for u in sources):
@@ -253,8 +297,10 @@ def build_live(prefix: str) -> list:
         # 优先使用固定的本地台标（data/live_logos 已进 git，部署时同步到 /covers/live/），
         # 不再依赖易失效的外链 CDN；没有本地真台标（冷门地方台，源站未收录）则回退
         # 本地生成的渐变封面——比失效外链可靠（实测外链约 39% 404 且浏览器常有反盗链）。
+        # 封面优先级：竖版卡 _cardp.jpg（600x900，APTV 竖版卡片不被裁切）>
+        # 真台标原图 > 渐变兜底。generate_covers.py 会为有真台标的频道生成竖版卡。
         if os.path.exists(os.path.join(_LIVE_LOGO_ROOT, ch_id + ".png")):
-            cover = "/covers/live/" + ch_id + ".png"
+            cover = "/covers/live/" + ch_id + "_cardp.jpg"
         else:
             cover = "/covers/live_" + ch_id + ".jpg"
         channels.append({
@@ -443,16 +489,21 @@ def _is_direct(u: str) -> bool:
 
 
 def _sort_sources(sources):
-    """排序：线路体检可用优先 → 直链优先 → 国内可直连优先。
+    """排序：线路体检可用优先 → 主机国内实测速率 → 直链优先 → 国内可直连优先。
 
     sources 为 [(line_name, url), ...]，按 url 排序并同步移动 line_name。
     已确认失效的线路（域名体检判 dead）会被剔除，避免途播/网页切到死链。
+    速率档来自 data/vod_host_speed.json（本机国内视角实测，见 _host_speed_class）：
+    境外测速虚高的慢源（bfvvs 系 90~260KB/s）被降权，实测快源（lzcdn/ffzy 500+）
+    升到首线路，用户端起播即流畅。
     """
     def key(item):
         u = (item[1] or "").lower().split("?")[0]
-        return (_health.rank(item[1]), 0 if _is_direct(u) else 1,
+        return (_health.rank(item[1]), _host_speed_class(item[1]),
+                0 if _is_direct(u) else 1,
                 0 if _is_domestic(u) else 1)
-    out = [p for p in sources if _health.playable(p[1])]
+    out = [p for p in sources
+           if _health.playable(p[1]) and _host_speed_class(p[1]) != 4]
     # 全集都失效时返回空集（绝不回退到死链，否则途播会点到打不开的影片）
     return sorted(out, key=key)
 
