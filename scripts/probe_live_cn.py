@@ -45,8 +45,10 @@ def probe_url(url):
             return url, True
         return url, False
     except urllib.error.HTTPError as e:
-        # 4xx/5xx 里 403 可能是防盗链（客户端带 Referer 可播）——保守算可播？
-        # 不行：403 本机直连失败意味着默认客户端大概率也失败，算 False。
+        # 3xx = 重定向（播放器会自己跟随）→ 算可达。此前把 302 误判成死，
+        # 导致 107.150.60.122 这类重定向型源被错杀（实际国内直连 200 可播）。
+        if 300 <= e.code < 400:
+            return url, True
         return url, False
     except Exception:
         return url, False
