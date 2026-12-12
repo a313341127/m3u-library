@@ -163,6 +163,42 @@ LIVE_SPEED_TIMEOUT = 3.0    # TCP 测速超时（秒）
 LIVE_SPEED_WORKERS = 64     # 测速并发线程数
 LIVE_SPEED_RETRY = 1        # 测速失败重试次数
 
+# 直播线路端口黑名单：host 端口命中这些值（guovin 共享转发节点里串台/劫持
+# 高发的 :82 / :98 端口）的线路直接丢弃，不入库、不测速。
+# 这些节点 TCP 延迟极低，但内容常被源主替换成购物/广告台（央视跳购物台的根因）。
+# 归零保护：若某频道过滤后无线路，则从其被过滤的线路里降级保留 1 条，避免频道消失。
+LIVE_PORT_BLACKLIST = (82, 98)
+
+# 央视直播源：使用运营商直连 unicast CDN（183.250.156.180:9999）。
+# 这是运营商原生直播流（直接 .ts 切片），不存在社区转发节点"串台插购物"的问题
+# ——运营商不会在 CCTV 频道上播购物台，因此作为央视唯一干净源。
+# 央视频道在任何情况下都不再回退到 guovin/cctvios（购物台），见 collector/live.py 择优逻辑。
+# 槽位 N = 运营商频道序号：CCTV1-12 对应 1-12；CCTV5+(赛事) 排在 CCTV12 之后占 13 号，
+# 故 CCTV13-17 对应 14-18（依据：线上 CCTV13=N14 用户未反馈台不对 → 印证 5+ 占 13 号的整体 +1 布局）。
+CCTV_OPERATOR_HOST = "http://183.250.156.180:9999/newlive/live/hls"
+CCTV_OFFICIAL = {
+    "CCTV1":  [f"{CCTV_OPERATOR_HOST}/1/live.m3u8"],
+    "CCTV2":  [f"{CCTV_OPERATOR_HOST}/2/live.m3u8"],
+    "CCTV3":  [f"{CCTV_OPERATOR_HOST}/3/live.m3u8"],
+    "CCTV4":  [f"{CCTV_OPERATOR_HOST}/4/live.m3u8"],
+    "CCTV5":  [f"{CCTV_OPERATOR_HOST}/5/live.m3u8"],
+    "CCTV5+": [f"{CCTV_OPERATOR_HOST}/13/live.m3u8"],
+    "CCTV6":  [f"{CCTV_OPERATOR_HOST}/6/live.m3u8"],
+    "CCTV7":  [f"{CCTV_OPERATOR_HOST}/7/live.m3u8"],
+    "CCTV8":  [f"{CCTV_OPERATOR_HOST}/8/live.m3u8"],
+    "CCTV9":  [f"{CCTV_OPERATOR_HOST}/9/live.m3u8"],
+    "CCTV10": [f"{CCTV_OPERATOR_HOST}/10/live.m3u8"],
+    "CCTV11": [f"{CCTV_OPERATOR_HOST}/11/live.m3u8"],
+    "CCTV12": [f"{CCTV_OPERATOR_HOST}/12/live.m3u8"],
+    "CCTV13": [f"{CCTV_OPERATOR_HOST}/14/live.m3u8"],
+    "CCTV14": [f"{CCTV_OPERATOR_HOST}/15/live.m3u8"],
+    "CCTV15": [f"{CCTV_OPERATOR_HOST}/16/live.m3u8"],
+    "CCTV16": [f"{CCTV_OPERATOR_HOST}/17/live.m3u8"],
+    "CCTV17": [f"{CCTV_OPERATOR_HOST}/18/live.m3u8"],
+}
+# cntv 官方源标识（排序时强制置顶）；此处实为运营商直连源，但沿用该 source 置顶逻辑。
+CCTV_OFFICIAL_SOURCE = "cntv"
+
 # 直播输出文件
 LIVE_M3U_OUTPUT = "live.m3u"
 LIVE_TXT_OUTPUT = "live.txt"
