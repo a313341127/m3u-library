@@ -131,10 +131,60 @@ def build_live(prefix: str) -> list:
                 rec["cover"] = logo
 
     channels = []
+    # 央视运营商直连源（183.250.156.180:9999）白名单：体检在 GitHub Actions
+    # （境外机房）跑，该运营商 unicast CDN 境外探测必失败 -> host_health 判 dead /
+    # strict 模式剔除 -> CCTV1/6/8~17 这类只有运营商线路的频道整条消失。
+    # 该源为 config 硬编码的运营商原生流（国内实测稳定可播），生成期无条件保留。
+    # 央视运营商源表：优先读 config.CCTV_OFFICIAL（与新版 collector/live.py 同源）；
+    # config 尚未升级（本文件先于 collector/config 部署）时用内置兜底表，
+    # 保证本文件单独上线也能恢复 CCTV1/6/8~17。
+    _CCTV_FALLBACK_HOST = "http://183.250.156.180:9999/newlive/live/hls"
+    _CCTV_FALLBACK = {
+        "CCTV1": [1], "CCTV2": [2], "CCTV3": [3], "CCTV4": [4], "CCTV5": [5],
+        "CCTV5+": [13], "CCTV6": [6], "CCTV7": [7], "CCTV8": [8], "CCTV9": [9],
+        "CCTV10": [10], "CCTV11": [11], "CCTV12": [12], "CCTV13": [14],
+        "CCTV14": [15], "CCTV15": [16], "CCTV16": [17], "CCTV17": [18],
+    }
+    if hasattr(config, "CCTV_OFFICIAL") and getattr(config, "CCTV_OPERATOR_HOST", ""):
+        _official_map = dict(config.CCTV_OFFICIAL)
+        _op_host = config.CCTV_OPERATOR_HOST
+    else:
+        _op_host = _CCTV_FALLBACK_HOST
+        _official_map = {k: [_CCTV_FALLBACK_HOST + "/%d/live.m3u8" % n[0]]
+                         for k, n in _CCTV_FALLBACK.items()}
+    _op_netloc = ""
+    try:
+        _op_netloc = urlparse(_op_host).netloc.lower()
+    except Exception:
+        _op_netloc = ""
+    # 央视运营商源生成期兜底：CI 库可能还没跑过新版采集（collector/live.py 的
+    # cntv 注入尚未生效），CCTV1/6/8~17 这类频道在库里没有运营商线路。
+    # 这里直接按官方源表注入并排最前，保证推送后首次部署即恢复，
+    # 不必等下一轮采集。官方源不存在/该频道不在官方表则维持库内线路。
+    if _op_netloc:
+        for cname, off_list in _official_map.items():
+            key = ("cctv", cname)
+            if key not in merged:
+                merged[key] = {
+                    "name": cname, "sort": cname,
+                    "region": config.LIVE_CATEGORIES.get("cctv", "cctv"),
+                    "year": None, "cover": "", "overview": "",
+                    "quality": "", "score": 0, "hits": 0,
+                    "sources": [],
+                }
+                order.append(key)
+            rec = merged[key]
+            for u in off_list:
+                if u not in rec["sources"]:
+                    rec["sources"].insert(0, u)  # 运营商源排最前
     for key in order:
         rec = merged[key]
         # 直播保持直连（不进 worker 代理），仅剔除已确认失效的线路
-        sources = [u for u in rec.pop("sources") if _health.playable(u)]
+        def _keep(u):
+            if _op_netloc and urlparse(u).netloc.lower() == _op_netloc:
+                return True
+            return _health.playable(u)
+        sources = [u for u in rec.pop("sources") if _keep(u)]
         if not sources:
             continue  # 该频道所有线路都失效，丢弃避免途播点开黑屏
         cat = key[0]
