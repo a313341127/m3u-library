@@ -609,7 +609,8 @@ def generate_live_card_covers():
         pimg = Image.new("RGB", (PW, PH), hex_to_rgb(c1))
         pdraw = ImageDraw.Draw(pimg)
         linear_gradient(pdraw, PW, PH, c1, c2, angle=145)
-        pgrain = overlay()
+        # overlay() 固定返回 WIDTH x HEIGHT 画布，竖版尺寸不同须重开
+        pgrain = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
         draw_noise_texture(ImageDraw.Draw(pgrain), PW, PH, "#FFFFFF", 6, seed=hash(ch_id) % 100000)
         pimg = Image.alpha_composite(pimg.convert("RGBA"), pgrain).convert("RGB")
 
