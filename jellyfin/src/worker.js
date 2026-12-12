@@ -354,7 +354,14 @@ async function imagePrimary(delta, ctx, id, origin) {
   const m = await getById(id, delta, ctx);
   if (!m || !m.cover) return new Response("no cover", { status: 404 });
   try {
-    const upstream = await fetch(m.cover, {
+    // cover 可能是相对路径（直播台标 /covers/live/...，托管在 Pages 站点上），
+    // fetch() 只接受绝对 URL，相对路径会抛 Invalid URL → 502 → 客户端封面全空白。
+    // 相对路径一律落到 Pages 站点根（PAGES_BASE 同源）取图。
+    let coverUrl = m.cover;
+    if (coverUrl.startsWith("/")) {
+      coverUrl = new URL(PAGES_BASE).origin + coverUrl;
+    }
+    const upstream = await fetch(coverUrl, {
       redirect: "follow",
       headers: {
         "User-Agent": "Mozilla/5.0",
