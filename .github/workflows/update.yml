@@ -137,19 +137,19 @@ jobs:
         # 死链域名（如 play.maoyanplay.top 占 10%）被当 direct 选进 best.m3u -> 用户打不开。
         # 此处显式校验 updated_at 必须是今天，过期即 fail（让任务变红、邮件告警）。
         run: |
-          python - <<'PY'
+          python -c "
           import json, datetime, sys
-          p = "data/host_health.json"
+          p = 'data/host_health.json'
           try:
-              d = json.load(open(p, encoding="utf-8"))
-              ts = datetime.datetime.strptime(d["updated_at"], "%Y-%m-%d %H:%M:%S").date()
+              d = json.load(open(p, encoding='utf-8'))
+              ts = datetime.datetime.strptime(d['updated_at'], '%Y-%m-%d %H:%M:%S').date()
           except Exception as e:
-              print("FATAL: 体检表读取失败:", e); sys.exit(1)
+              print('FATAL: 体检表读取失败:', e); sys.exit(1)
           today = datetime.date.today()
           if ts != today:
-              print(f"FATAL: 体检表已过期 updated_at={ts} 今天={today} —— 死链可能冒充最优线路！"); sys.exit(1)
-          print("体检表新鲜度 OK:", d["updated_at"])
-          PY
+              print('FATAL: 体检表已过期 updated_at=%s 今天=%s' % (ts, today)); sys.exit(1)
+          print('体检表新鲜度 OK:', d['updated_at'])
+          "
 
       - name: 采集直播源（聚合源下载 + 测速择优，全量刷新）
         env:
