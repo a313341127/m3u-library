@@ -134,25 +134,28 @@ def _load_vod_speed() -> dict:
 _VOD_SPEED = None
 
 
-def _host_speed_class(url_: str) -> int:
-    """主机速率档：实测快(0) > 实测中(1) > 未测(2) > 实测慢(3) > 实测死(4)。"""
+def _host_speed_tier(url_: str):
+    """返回 (速率档, -实测KB/s)：档 0快>1中>2未测>3慢>4死；同档内实测速率降序。
+
+    未测主机 kb=0（同档内按原顺序稳定排序，不受影响）。
+    """
     hosts = _load_vod_speed()
     if not hosts:
-        return 2
+        return (2, 0.0)
     nl = (urlparse(url_).netloc or "").lower()
     rec = hosts.get(nl)
     if rec is None:
-        return 2
+        return (2, 0.0)
     if rec.get("status") != "ok":
-        return 4
+        return (4, 0.0)
     kb = rec.get("kb") or 0
     fast = 400
     mid = 150
     if kb >= fast:
-        return 0
+        return (0, -kb)
     if kb >= mid:
-        return 1
-    return 3
+        return (1, -kb)
+    return (3, -kb)
 
 
 def _netloc_is_cn(url_: str) -> bool:
@@ -499,11 +502,12 @@ def _sort_sources(sources):
     """
     def key(item):
         u = (item[1] or "").lower().split("?")[0]
-        return (_health.rank(item[1]), _host_speed_class(item[1]),
+        cls, negkb = _host_speed_tier(item[1])
+        return (_health.rank(item[1]), cls, negkb,
                 0 if _is_direct(u) else 1,
                 0 if _is_domestic(u) else 1)
     out = [p for p in sources
-           if _health.playable(p[1]) and _host_speed_class(p[1]) != 4]
+           if _health.playable(p[1]) and _host_speed_tier(p[1])[0] != 4]
     # 全集都失效时返回空集（绝不回退到死链，否则途播会点到打不开的影片）
     return sorted(out, key=key)
 
