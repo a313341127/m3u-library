@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-22T01:13:53.525499+00:00",
-  "healthy": true,
-  "stalled": false,
-  "last_success_collect": "2026-12-22T01:12:31Z",
+  "checked_at": "2026-12-22T07:50:28.525288+00:00",
+  "healthy": false,
+  "stalled": true,
+  "last_success_collect": "2026-12-22T01:39:46Z",
   "fails": {
     "fast-collect.yml": 0,
     "update.yml": 0,
@@ -401,13 +401,15 @@
     "光速|all": 1221
   },
   "actions": [
-    "[fast-collect.yml] 最新 run 50942393187: completed/success (updated 2026-12-22T01:13:45Z)",
-    "  -> 成功, 重置失败计数",
-    "[update.yml] 最新 run 50689466949: completed/success (updated 2026-12-20T23:24:14Z)",
+    "[fast-collect.yml] 最新 run 51003829338: in_progress/None (updated 2026-12-22T07:48:34Z)",
+    "  -> 运行中, 观察",
+    "[update.yml] 最新 run 50946684119: completed/success (updated 2026-12-22T02:17:31Z)",
     "  -> 成功, 重置失败计数",
     "[backfill-episodes.yml] 最新 run 50789229156: completed/success (updated 2026-12-21T11:24:16Z)",
     "  -> 成功, 重置失败计数",
-    "最近采集 run(completed): 2026-12-22T01:12:31Z (1 分钟前)",
-    "最近成功采集: 2026-12-22T01:12:31Z (0.0h 前)"
+    "最近采集 run(in_progress): 2026-12-22T07:48:25Z (2 分钟前)",
+    "最近成功采集: 2026-12-22T01:39:46Z (6.2h 前)",
+    "!! 采集停滞(无成功>3h), 兜底重投 fast-collect.yml (repository_dispatch 接力)",
+    "  -> 已重投 fast-collect.yml (via_chain=True) -> run None"
   ]
 }
