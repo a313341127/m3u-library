@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20 22:52:06",
+ "updated_at": "2026-12-22 01:51:41",
  "proxy_origin": "https://qinjin.pages.dev",
  "hosts": {
   "hd.ijycnd.com": {
@@ -12,6 +12,16 @@
    "best": "none",
    "urls": 130684
   },
+  "vod12.wgslsw.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 53332
+  },
   "v1.wsyzym3u8.com": {
    "direct": "overseas",
    "refer": null,
@@ -21,26 +31,6 @@
    "ok": true,
    "best": "proxy",
    "urls": 27833
-  },
-  "vod12.wgslsw.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 53315
-  },
-  "vodcnd01.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 26377
   },
   "vod4.wgslsw.com": {
    "direct": "overseas",
@@ -62,36 +52,7 @@
    "best": "proxy",
    "urls": 31532
   },
-  "bfikuncdn.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 59978
-  },
-  "play.subokk.com": {
-   "direct": "RemoteDisconnected",
-   "refer": "RemoteDisconnected",
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 100454
-  },
-  "vodcnd01.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 24523
-  },
-  "vodcnd11.ajupf.com": {
+  "vodcnd01.ajupf.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -99,17 +60,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 15876
-  },
-  "v.gsuus.com": {
-   "direct": "RemoteDisconnected",
-   "refer": "RemoteDisconnected",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 136299
+   "urls": 26377
   },
   "vv.jisuzyv.com": {
    "direct": "RemoteDisconnected",
@@ -121,6 +72,35 @@
    "best": "none",
    "urls": 129662
   },
+  "play.subokk.com": {
+   "direct": "RemoteDisconnected",
+   "refer": "RemoteDisconnected",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 100454
+  },
+  "vodcnd01.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 24523
+  },
+  "bfikuncdn.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 500,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 59978
+  },
   "play.hhuus.com": {
    "direct": "RemoteDisconnected",
    "refer": "RemoteDisconnected",
@@ -129,7 +109,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 131230
+   "urls": 131254
   },
   "play.xluuss.com": {
    "direct": "RemoteDisconnected",
@@ -141,66 +121,7 @@
    "best": "none",
    "urls": 135809
   },
-  "v1.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 26053
-  },
-  "v1.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 26784
-  },
-  "vodcnd03.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 15482
-  },
-  "v1.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 26220
-  },
-  "vodcnd04.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 14773
-  },
-  "vodcnd11.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 15319
-  },
-  "1080p.huyall.com": {
+  "v.gsuus.com": {
    "direct": "RemoteDisconnected",
    "refer": "RemoteDisconnected",
    "proxy": 502,
@@ -208,7 +129,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 129794
+   "urls": 136299
   },
   "play.ly166.com:65": {
    "direct": 200,
@@ -228,6 +149,56 @@
    "best": "direct",
    "urls": 134872
   },
+  "vodcnd11.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 15876
+  },
+  "1080p.huyall.com": {
+   "direct": "RemoteDisconnected",
+   "refer": "RemoteDisconnected",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 129794
+  },
+  "vodcnd04.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 14773
+  },
+  "vodcnd03.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 15482
+  },
+  "v1.rstu6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 26053
+  },
   "svip.xgplay3.com": {
    "direct": "overseas",
    "refer": null,
@@ -238,81 +209,34 @@
    "best": "proxy",
    "urls": 26228
   },
-  "vodcnd02.uvjtih.cn": {
+  "v1.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 26784
+  },
+  "v1.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 26220
+  },
+  "vodcnd11.uvjtih.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 14145
-  },
-  "c1.ddbbffcdn.com": {
-   "direct": "UnicodeEncodeError",
-   "refer": "UnicodeEncodeError",
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 14580
-  },
-  "play.modujx15.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 14308
-  },
-  "vodcnd04.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 12807
-  },
-  "svip.xgplay17.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 18262
-  },
-  "vodcnd14.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 12180
-  },
-  "vodcnd06.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 12341
-  },
-  "vodcnd10.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 12290
+   "urls": 15319
   },
   "vip1.lz-cdn1.com": {
    "direct": 404,
@@ -324,7 +248,26 @@
    "best": "proxy",
    "urls": 18986
   },
-  "v6.wsyzym3u8.com": {
+  "vip.lzcdn2.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 18837
+  },
+  "vodcnd02.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 14145
+  },
+  "play.modujx15.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -332,16 +275,64 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 11283
+   "urls": 14308
   },
-  "vodcnd12.uvjtih.cn": {
+  "svip.xgplay17.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 18262
+  },
+  "vodcnd04.uvjtih.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 11398
+   "urls": 12807
+  },
+  "vodcnd10.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 12290
+  },
+  "vodcnd06.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 12341
+  },
+  "c1.ddbbffcdn.com": {
+   "direct": "UnicodeEncodeError",
+   "refer": "UnicodeEncodeError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 14580
+  },
+  "v.qq.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 14435
   },
   "vip.lz-cdn3.com": {
    "direct": 404,
@@ -353,36 +344,7 @@
    "best": "proxy",
    "urls": 16360
   },
-  "vodcnd02.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 11326
-  },
-  "v.qq.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 14435
-  },
-  "vip.lzcdn2.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 18837
-  },
-  "svip.xgplay4.com": {
+  "v6.wsyzym3u8.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -390,7 +352,16 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 14164
+   "urls": 11283
+  },
+  "vodcnd14.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 12180
   },
   "vodcnd08.uvjtih.cn": {
    "direct": "URLError",
@@ -401,91 +372,24 @@
    "best": "none",
    "urls": 12033
   },
-  "www.iqiyi.com": {
-   "direct": 200,
-   "refer": null,
+  "vodcnd02.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
    "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 12265
-  },
-  "svip.xgplay9.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 13136
+   "ok": false,
+   "best": "none",
+   "urls": 11326
   },
-  "vodcnd07.uvjtih.cn": {
+  "vodcnd12.uvjtih.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 10551
-  },
-  "vodcnd03.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 10404
-  },
-  "vodcnd14.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 10233
-  },
-  "vodcnd10.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 10082
-  },
-  "vodcnd08.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 10010
-  },
-  "vodcnd15.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 9764
-  },
-  "p.bvvvvvvvvv1f.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 14020
+   "urls": 11398
   },
   "c1.rrcdnbf6.com": {
    "direct": "UnicodeEncodeError",
@@ -497,17 +401,73 @@
    "best": "none",
    "urls": 12378
   },
-  "vodcnd09.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
+  "svip.xgplay4.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
    "cn": false,
    "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 9622
+   "ok": true,
+   "best": "proxy",
+   "urls": 14164
   },
-  "vodcnd13.ajupf.com": {
+  "vodcnd07.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 10551
+  },
+  "svip.xgplay9.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 13136
+  },
+  "p.bvvvvvvvvv1f.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 14020
+  },
+  "vodcnd03.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 10404
+  },
+  "vodcnd10.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 10082
+  },
+  "www.iqiyi.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 12265
+  },
+  "vodcnd08.ajupf.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -515,7 +475,27 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 9666
+   "urls": 10010
+  },
+  "vodcnd14.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 10233
+  },
+  "vodcnd15.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 9764
   },
   "c1.rrcdnbf2.com": {
    "direct": "UnicodeEncodeError",
@@ -527,7 +507,27 @@
    "best": "proxy",
    "urls": 11162
   },
-  "cdn1.ryplay1.com": {
+  "vodcnd13.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 9666
+  },
+  "vodcnd09.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 9622
+  },
+  "svip.xgplay7.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -535,7 +535,17 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 9717
+   "urls": 10341
+  },
+  "vip1.lz-cdn7.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 8794
   },
   "play.modujx16.com": {
    "direct": "overseas",
@@ -557,26 +567,6 @@
    "best": "proxy",
    "urls": 9701
   },
-  "svip.xgplay7.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 10341
-  },
-  "svip.ryplay15.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 9196
-  },
   "svip.xgplay15.com": {
    "direct": "overseas",
    "refer": null,
@@ -586,6 +576,25 @@
    "ok": true,
    "best": "proxy",
    "urls": 9942
+  },
+  "cdn1.ryplay1.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 9717
+  },
+  "vodcnd09.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 8655
   },
   "play.modujx11.com": {
    "direct": "overseas",
@@ -597,14 +606,24 @@
    "best": "proxy",
    "urls": 8664
   },
-  "vodcnd09.uvjtih.cn": {
+  "svip.ryplay15.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 9196
+  },
+  "vodcnd05.uvjtih.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 8655
+   "urls": 8397
   },
   "v4.wsyzym3u8.com": {
    "direct": "overseas",
@@ -616,34 +635,15 @@
    "best": "proxy",
    "urls": 8072
   },
-  "tyyszywvod2.com": {
-   "direct": "RemoteDisconnected",
-   "refer": "RemoteDisconnected",
+  "b2.bdzybf22.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 8608
-  },
-  "vodcnd05.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 8397
-  },
-  "cdn4.ryplay4.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 8436
+   "urls": 40058
   },
   "p.bvvvvvvv7f.com": {
    "direct": 404,
@@ -655,6 +655,26 @@
    "best": "none",
    "urls": 9557
   },
+  "tyyszywvod2.com": {
+   "direct": "RemoteDisconnected",
+   "refer": "RemoteDisconnected",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 8608
+  },
+  "cdn4.ryplay4.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 8436
+  },
   "vodcnd12.ajupf.com": {
    "direct": "URLError",
    "refer": "URLError",
@@ -665,15 +685,15 @@
    "best": "none",
    "urls": 7670
   },
-  "vip1.lz-cdn7.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "ukzy.ukubf3.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 8794
+   "ok": false,
+   "best": "none",
+   "urls": 22899
   },
   "v6.rstu6.com": {
    "direct": 403,
@@ -685,6 +705,16 @@
    "best": "none",
    "urls": 8762
   },
+  "ukzy.ukubf4.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 37754
+  },
   "vod3.wgslsw.com": {
    "direct": "overseas",
    "refer": null,
@@ -695,7 +725,7 @@
    "best": "proxy",
    "urls": 7130
   },
-  "b2.bdzybf22.com": {
+  "ukzyvod3.ukubf5.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -703,7 +733,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 40058
+   "urls": 19591
+  },
+  "play.modujx10.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 6994
   },
   "v6.zuidazym3u8.com": {
    "direct": 403,
@@ -725,17 +765,7 @@
    "best": "none",
    "urls": 7661
   },
-  "ukzy.ukubf3.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 22899
-  },
-  "play.modujx10.com": {
+  "v5.wsyzym3u8.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -743,7 +773,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 6994
+   "urls": 6788
   },
   "svip.xgplay2.com": {
    "direct": "overseas",
@@ -755,17 +785,16 @@
    "best": "proxy",
    "urls": 7366
   },
-  "v5.wsyzym3u8.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 6788
+  "v.fengbao8.com": {
+   "direct": "UnicodeEncodeError",
+   "refer": "UnicodeEncodeError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 7144
   },
-  "ukzy.ukubf4.com": {
+  "vip.dytt-film.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -773,17 +802,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 37754
-  },
-  "ukzyvod3.ukubf5.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 19591
+   "urls": 26227
   },
   "v.youku.com": {
    "direct": 200,
@@ -794,16 +813,7 @@
    "best": "direct",
    "urls": 7991
   },
-  "v.fengbao8.com": {
-   "direct": "UnicodeEncodeError",
-   "refer": "UnicodeEncodeError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 7144
-  },
-  "v4.rstu6.com": {
+  "vip.ffzy-play7.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -811,7 +821,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 6983
+   "urls": 44837
   },
   "v2.wsyzym3u8.com": {
    "direct": "overseas",
@@ -822,16 +832,6 @@
    "ok": true,
    "best": "proxy",
    "urls": 6207
-  },
-  "svip.xgplay1.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 6979
   },
   "v8.wsyzym3u8.com": {
    "direct": "overseas",
@@ -853,7 +853,7 @@
    "best": "proxy",
    "urls": 6370
   },
-  "vip.dytt-kan.com": {
+  "v4.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -861,7 +861,27 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 15641
+   "urls": 6983
+  },
+  "svip.xgplay1.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 6979
+  },
+  "vip.ffzy-play6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 20162
   },
   "svip.xgplay12.com": {
    "direct": "overseas",
@@ -893,27 +913,57 @@
    "best": "proxy",
    "urls": 5709
   },
+  "vip.dytt-kan.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 15641
+  },
   "c1.rrcdnbf5.com": {
    "direct": "UnicodeEncodeError",
    "refer": "UnicodeEncodeError",
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
+   "ok": false,
+   "best": "none",
    "urls": 6365
+  },
+  "vip.ffzy-online1.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 14312
+  },
+  "s1.bfllvip.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 6172
   },
   "c1.rrcdnbf4.com": {
    "direct": "UnicodeEncodeError",
    "refer": "UnicodeEncodeError",
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
+   "ok": false,
+   "best": "none",
    "urls": 5754
   },
-  "vip.ffzy-play6.com": {
+  "vip.dytt-live.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -921,37 +971,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 20162
+   "urls": 13143
   },
-  "vip.dytt-film.com": {
+  "yzzy.play-cdn17.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 26227
-  },
-  "vip.ffzy-play7.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 44837
-  },
-  "svip.xgplay13.com": {
-   "direct": "overseas",
-   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 5586
+   "urls": 6552
   },
   "vip.dytt-hot.com": {
    "direct": 403,
@@ -973,56 +1003,7 @@
    "best": "proxy",
    "urls": 5635
   },
-  "vip.ffzy-online1.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 14312
-  },
-  "vodcnd13.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5440
-  },
-  "s1.bfllvip.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 6172
-  },
-  "vip.dytt-live.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 13143
-  },
-  "v5.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5448
-  },
-  "v14.wsyzym3u8.com": {
+  "svip.xgplay13.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -1030,16 +1011,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 5207
-  },
-  "www.mgtv.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 5400
+   "urls": 5586
   },
   "ukzy.ukubf8.com": {
    "direct": 403,
@@ -1051,15 +1023,33 @@
    "best": "none",
    "urls": 8968
   },
-  "svip.feifei-play.com": {
-   "direct": 403,
-   "refer": 403,
+  "www.mgtv.com": {
+   "direct": 200,
+   "refer": null,
    "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 5400
+  },
+  "v14.wsyzym3u8.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
    "cn": false,
    "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 5207
+  },
+  "vodcnd13.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 8901
+   "urls": 5440
   },
   "vip.ffzy-play2.com": {
    "direct": 403,
@@ -1071,7 +1061,7 @@
    "best": "none",
    "urls": 10992
   },
-  "v8.rstu6.com": {
+  "v5.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1079,77 +1069,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 5291
-  },
-  "play.modujx12.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4961
-  },
-  "v13.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4974
-  },
-  "v3.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4992
-  },
-  "vip.ffzy-online2.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 9629
-  },
-  "v8.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5014
-  },
-  "svip.xgplay20.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4983
-  },
-  "v3.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4744
+   "urls": 5448
   },
   "vip.dytt-cine.com": {
    "direct": 403,
@@ -1161,7 +1081,17 @@
    "best": "none",
    "urls": 9941
   },
-  "v11.wsyzym3u8.com": {
+  "v8.rstu6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 5291
+  },
+  "svip.xgplay20.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -1169,17 +1099,37 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 4512
+   "urls": 4983
   },
-  "svip.ryplay14.com": {
+  "svip.feifei-play.com": {
    "direct": 403,
    "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 8901
+  },
+  "play.modujx12.com": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 5569
+   "urls": 4961
+  },
+  "vip.ffzy-online2.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 9629
   },
   "s2.bfllvip.com": {
    "direct": 404,
@@ -1191,17 +1141,7 @@
    "best": "none",
    "urls": 5263
   },
-  "vodcnd07.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4484
-  },
-  "v8.ppqrrs.com": {
+  "v8.zuidazym3u8.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1209,87 +1149,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4935
-  },
-  "vip.ffzy-plays.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 7111
-  },
-  "v3.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4635
-  },
-  "vodcnd06.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4344
-  },
-  "v14.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4574
-  },
-  "yzzy.play-cdn17.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 6552
-  },
-  "v5.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4584
-  },
-  "vodcnd16.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4292
-  },
-  "v2.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4358
+   "urls": 5014
   },
   "yzzy21.playback-speed.com": {
    "direct": 403,
@@ -1301,7 +1161,7 @@
    "best": "proxy",
    "urls": 5920
   },
-  "v2.rstu6.com": {
+  "v13.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1309,9 +1169,39 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4402
+   "urls": 4974
   },
-  "vodcnd05.ajupf.com": {
+  "v11.wsyzym3u8.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 4512
+  },
+  "v3.rstu6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4992
+  },
+  "v8.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4935
+  },
+  "vodcnd07.ajupf.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -1319,9 +1209,9 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4123
+   "urls": 4484
   },
-  "vip.dytt-movies.com": {
+  "v3.zuidazym3u8.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1329,7 +1219,57 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 7367
+   "urls": 4744
+  },
+  "vip.ffzy-plays.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 7111
+  },
+  "v5.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4584
+  },
+  "v3.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4635
+  },
+  "b3.bdzybf22.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 5444
+  },
+  "v14.rstu6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4574
   },
   "vip.ffzy-play10.com": {
    "direct": 403,
@@ -1341,37 +1281,17 @@
    "best": "none",
    "urls": 7320
   },
-  "c1.rrcdnbf3.com": {
-   "direct": "UnicodeEncodeError",
-   "refer": "UnicodeEncodeError",
-   "proxy": 200,
+  "vodcnd06.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4205
+   "ok": false,
+   "best": "none",
+   "urls": 4344
   },
-  "svip.xgplay16.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4146
-  },
-  "v.lzcdn27.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4553
-  },
-  "v2.zuidazym3u8.com": {
+  "v2.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1379,17 +1299,37 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4126
+   "urls": 4402
   },
-  "cdn3.ryplay3.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
+  "vip.dytt-movies.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4107
+   "ok": false,
+   "best": "none",
+   "urls": 7367
+  },
+  "vodcnd05.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4123
+  },
+  "vodcnd16.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4292
   },
   "vip.dytt-music.com": {
    "direct": 403,
@@ -1401,27 +1341,7 @@
    "best": "none",
    "urls": 6981
   },
-  "yzzy.play-cdn2.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4405
-  },
-  "v12.wsyzym3u8.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3856
-  },
-  "v11.rstu6.com": {
+  "v2.ppqrrs.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1429,7 +1349,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 3960
+   "urls": 4358
   },
   "vip.ffzyread2.com": {
    "direct": 403,
@@ -1441,7 +1361,7 @@
    "best": "none",
    "urls": 6744
   },
-  "b3.bdzybf22.com": {
+  "svip.ryplay14.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1449,7 +1369,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 5437
+   "urls": 5569
   },
   "vip.dytt-tv.com": {
    "direct": 403,
@@ -1461,6 +1381,56 @@
    "best": "none",
    "urls": 6685
   },
+  "cdn3.ryplay3.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 4107
+  },
+  "svip.xgplay16.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 4146
+  },
+  "c1.rrcdnbf3.com": {
+   "direct": "UnicodeEncodeError",
+   "refer": "UnicodeEncodeError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4205
+  },
+  "v2.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4126
+  },
+  "v12.wsyzym3u8.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3856
+  },
   "svip.xgplay10.com": {
    "direct": "overseas",
    "refer": null,
@@ -1470,56 +1440,6 @@
    "ok": true,
    "best": "proxy",
    "urls": 3997
-  },
-  "v.lzcdn24.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3940
-  },
-  "yzzy.play-cdn4.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 4073
-  },
-  "cdn.ryplay11.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3679
-  },
-  "vip.dytt-cinema.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5576
-  },
-  "vip.ffzy-online3.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5553
   },
   "svip.xgplay11.com": {
    "direct": "overseas",
@@ -1531,17 +1451,27 @@
    "best": "proxy",
    "urls": 3830
   },
-  "vip1.lz-cdn5.com": {
+  "vip.ffzy-online3.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 5553
+  },
+  "v.lzcdn27.com": {
    "direct": 404,
    "refer": 404,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3952
+   "ok": false,
+   "best": "none",
+   "urls": 4553
   },
-  "super.ffzy-online6.com": {
+  "vip.dytt-cinema.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1549,9 +1479,9 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 5353
+   "urls": 5576
   },
-  "v4.zuidazym3u8.com": {
+  "v11.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1559,26 +1489,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 3593
-  },
-  "vodcnd16.uvjtih.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3527
-  },
-  "svip.xgplay14.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3660
+   "urls": 3960
   },
   "vip.ffzy-online.com": {
    "direct": 403,
@@ -1590,6 +1501,65 @@
    "best": "none",
    "urls": 5481
   },
+  "vip1.lz-cdn5.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3952
+  },
+  "v.lzcdn24.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3940
+  },
+  "cdn.ryplay11.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3679
+  },
+  "super.ffzy-online6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 5353
+  },
+  "vodcnd16.uvjtih.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3527
+  },
+  "v.cdnlz19.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3414
+  },
   "v11.ppqrrs.com": {
    "direct": 403,
    "refer": 403,
@@ -1599,6 +1569,26 @@
    "ok": false,
    "best": "none",
    "urls": 3601
+  },
+  "v4.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3593
+  },
+  "svip.xgplay14.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3660
   },
   "svip.ryiplay18.com": {
    "direct": "overseas",
@@ -1610,55 +1600,25 @@
    "best": "proxy",
    "urls": 3482
   },
-  "v5.ppqrrs.com": {
+  "yzzy.play-cdn4.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3400
-  },
-  "v11.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3391
-  },
-  "v12.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3405
-  },
-  "vod11.wgslsw.com": {
-   "direct": "overseas",
-   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 3315
+   "urls": 4073
   },
-  "v9.wsyzym3u8.com": {
-   "direct": "overseas",
-   "refer": null,
+  "yzzy.play-cdn2.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 3257
+   "urls": 4405
   },
   "v.cdnlz22.com": {
    "direct": 404,
@@ -1670,27 +1630,27 @@
    "best": "proxy",
    "urls": 3482
   },
-  "yzzy.play-cdn6.com": {
+  "vod11.wgslsw.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3315
+  },
+  "v12.rstu6.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3699
+   "ok": false,
+   "best": "none",
+   "urls": 3405
   },
-  "v.lzcdn31.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3345
-  },
-  "cdn.ryplay10.com": {
+  "v9.wsyzym3u8.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -1698,37 +1658,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 3233
-  },
-  "play.modujx13.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3120
-  },
-  "v.cdnlz19.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3414
-  },
-  "vip.lz-cdn11.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3322
+   "urls": 3257
   },
   "vip.dytt-tvs.com": {
    "direct": 403,
@@ -1740,7 +1670,7 @@
    "best": "none",
    "urls": 4423
   },
-  "v13.zuidazym3u8.com": {
+  "v11.zuidazym3u8.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1748,7 +1678,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 3107
+   "urls": 3391
+  },
+  "v5.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3400
   },
   "vip.ffzy-play.com": {
    "direct": 403,
@@ -1760,87 +1700,7 @@
    "best": "none",
    "urls": 4678
   },
-  "vod.feifei-video.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4334
-  },
-  "vod5.wgslsw.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2901
-  },
-  "v14.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2982
-  },
-  "play.modujx14.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2953
-  },
-  "v7.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2960
-  },
-  "cdn8.ryplay8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3332
-  },
-  "vod.feifei-kan.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4636
-  },
-  "v4.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2957
-  },
-  "v.cdnlz12.com": {
+  "vip.lz-cdn11.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 200,
@@ -1848,66 +1708,37 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 3090
+   "urls": 3322
   },
-  "v9.rstu6.com": {
+  "play.modujx13.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3120
+  },
+  "cdn.ryplay10.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3233
+  },
+  "yzzy.play-cdn6.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2899
-  },
-  "v.cdnlz3.com": {
-   "direct": 404,
-   "refer": 404,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2915
-  },
-  "cdn.ryplay12.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2874
-  },
-  "hd.kuktxu.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 2900
-  },
-  "v7.wsyzym3u8.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2662
-  },
-  "svip.xgplay18.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2829
+   "urls": 3699
   },
   "vip.ffzy-play1.com": {
    "direct": 403,
@@ -1919,7 +1750,17 @@
    "best": "none",
    "urls": 4368
   },
-  "svip.xgplay21.com": {
+  "vod.feifei-kan.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4636
+  },
+  "vod5.wgslsw.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -1927,9 +1768,49 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2884
+   "urls": 2901
   },
-  "vip1.lz-cdn.com": {
+  "play.modujx14.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2953
+  },
+  "v13.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3108
+  },
+  "vod.feifei-video.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4334
+  },
+  "v14.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2983
+  },
+  "v.cdnlz12.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 200,
@@ -1937,17 +1818,46 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2877
+   "urls": 3090
   },
-  "vip.lz-cdn4.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "v4.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2957
+  },
+  "hd.kuktxu.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
    "ok": true,
-   "best": "proxy",
-   "urls": 2747
+   "best": "direct",
+   "urls": 2930
+  },
+  "v7.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2960
+  },
+  "vip.dytt-tvb.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4002
   },
   "vod.feifei-online.com": {
    "direct": 403,
@@ -1958,6 +1868,96 @@
    "ok": false,
    "best": "none",
    "urls": 4272
+  },
+  "v.cdnlz3.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2915
+  },
+  "v9.rstu6.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2899
+  },
+  "svip.xgplay21.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2884
+  },
+  "vip.ffzy-play9.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4004
+  },
+  "v7.wsyzym3u8.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2662
+  },
+  "vip.dytt-video.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3977
+  },
+  "vip.dytt-see.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3969
+  },
+  "v.lzcdn31.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3345
+  },
+  "cdn.ryplay12.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2874
   },
   "vod6.bdzybf11.com": {
    "direct": 403,
@@ -1979,7 +1979,7 @@
    "best": "proxy",
    "urls": 2537
   },
-  "vip.ffzy-play9.com": {
+  "vip.dytt-network.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -1987,7 +1987,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4004
+   "urls": 3943
+  },
+  "svip.xgplay18.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2829
   },
   "vodcnd17.uvjtih.cn": {
    "direct": "URLError",
@@ -2008,6 +2018,36 @@
    "best": "proxy",
    "urls": 3402
   },
+  "vip1.lz-cdn.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2877
+  },
+  "vip.dytt-luck.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3660
+  },
+  "vip.lz-cdn4.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2747
+  },
   "vodcnd17.ajupf.com": {
    "direct": "URLError",
    "refer": "URLError",
@@ -2018,27 +2058,37 @@
    "best": "none",
    "urls": 2497
   },
-  "vip.dytt-video.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3977
-  },
   "vip.lz-cdn16.com": {
    "direct": 404,
    "refer": 404,
-   "proxy": 502,
+   "proxy": 200,
    "cn": false,
    "overseas": true,
-   "ok": false,
-   "best": "none",
+   "ok": true,
+   "best": "proxy",
    "urls": 2768
   },
-  "vip.dytt-tvb.com": {
+  "yzzy.play-cdn7.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 3410
+  },
+  "vip.lz-cdn14.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2704
+  },
+  "vip.dytt-love.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -2046,7 +2096,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4002
+   "urls": 3830
   },
   "vip1.lz-cdn6.com": {
    "direct": 404,
@@ -2058,26 +2108,6 @@
    "best": "proxy",
    "urls": 2654
   },
-  "vip.lz-cdn14.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2704
-  },
-  "vip.dytt-see.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3969
-  },
   "v9.zuidazym3u8.com": {
    "direct": 403,
    "refer": 403,
@@ -2088,7 +2118,17 @@
    "best": "none",
    "urls": 2517
   },
-  "cdn2.ryplay2.com": {
+  "vod2.wgslsw.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2279
+  },
+  "cdn.yzzyvip-29.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 200,
@@ -2096,26 +2136,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2765
-  },
-  "www.bilibili.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 2593
-  },
-  "v12.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2502
+   "urls": 2940
   },
   "yzzy.play-cdn10.com": {
    "direct": 403,
@@ -2137,7 +2158,7 @@
    "best": "none",
    "urls": 2486
   },
-  "v9.ppqrrs.com": {
+  "v12.ppqrrs.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -2145,37 +2166,16 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 2407
+   "urls": 2502
   },
-  "vod2.wgslsw.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2279
-  },
-  "v7.rstu6.com": {
-   "direct": 403,
-   "refer": 403,
+  "s1.fengbao9.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 2474
-  },
-  "vip.dytt-network.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3943
+   "urls": 2366
   },
   "v7.zuidazym3u8.com": {
    "direct": 403,
@@ -2187,114 +2187,14 @@
    "best": "none",
    "urls": 2350
   },
-  "cdn.yzzy32-play.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2643
-  },
-  "cdn6.ryplay6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2650
-  },
-  "cdn9.ryplay9.com": {
-   "direct": "overseas",
+  "www.bilibili.com": {
+   "direct": 200,
    "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2135
-  },
-  "cdn.yzzy31-play.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2583
-  },
-  "yzzy.play-cdn7.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3410
-  },
-  "s1.fengbao9.com": {
-   "direct": 404,
-   "refer": 404,
    "proxy": 502,
    "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2366
-  },
-  "vip.lzcdn10.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
    "ok": true,
-   "best": "proxy",
-   "urls": 2360
-  },
-  "v10.ppqrrs.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2112
-  },
-  "vip.dytt-love.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3830
-  },
-  "cdn.yzzyvip-29.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2940
-  },
-  "yzzy.play-cdn8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2554
+   "best": "direct",
+   "urls": 2593
   },
   "v.lzcdn26.com": {
    "direct": 404,
@@ -2306,17 +2206,7 @@
    "best": "proxy",
    "urls": 2336
   },
-  "vodcnd00.ajupf.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1928
-  },
-  "vip.dytt-luck.com": {
+  "v7.rstu6.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -2324,9 +2214,19 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 3660
+   "urls": 2474
   },
-  "play.modujx17.com": {
+  "v9.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2407
+  },
+  "cdn9.ryplay9.com": {
    "direct": "overseas",
    "refer": null,
    "proxy": 200,
@@ -2334,17 +2234,37 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1931
+   "urls": 2135
   },
-  "v.lfthirtytwo.com": {
+  "vip.lzcdn10.com": {
    "direct": 404,
    "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2360
+  },
+  "s3.bfllvip.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2163
+  },
+  "cdn6.ryplay6.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2274
+   "urls": 2650
   },
   "vip1.lz-cdn8.com": {
    "direct": 404,
@@ -2356,25 +2276,15 @@
    "best": "proxy",
    "urls": 2124
   },
-  "tyyszywvod1.com": {
-   "direct": "RemoteDisconnected",
-   "refer": "RemoteDisconnected",
+  "cdn8.ryplay8.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 1909
-  },
-  "s3.bfllvip.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2163
+   "urls": 3332
   },
   "v.baofeng9.com": {
    "direct": 404,
@@ -2385,6 +2295,26 @@
    "best": "none",
    "urls": 2118
   },
+  "v10.ppqrrs.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2113
+  },
+  "cdn.yzzy31-play.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2583
+  },
   "svip.xgplay5.com": {
    "direct": "overseas",
    "refer": null,
@@ -2394,6 +2324,96 @@
    "ok": true,
    "best": "proxy",
    "urls": 2050
+  },
+  "v.lzcdn25.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1852
+  },
+  "vodcnd00.ajupf.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1928
+  },
+  "play.modujx17.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1931
+  },
+  "yzzy1.play-cdn16.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2294
+  },
+  "svip.xgplay6.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2011
+  },
+  "v.lfthirtytwo.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2274
+  },
+  "tyyszywvod1.com": {
+   "direct": "RemoteDisconnected",
+   "refer": "RemoteDisconnected",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1909
+  },
+  "v.cdnlz21.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1684
+  },
+  "svip.ryplay17.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2305
   },
   "vod1.wgslsw.com": {
    "direct": "overseas",
@@ -2415,25 +2435,15 @@
    "best": "none",
    "urls": 1808
   },
-  "svip.ryplay17.com": {
+  "cdn2.ryplay2.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2305
-  },
-  "svip.xgplay6.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2011
+   "ok": false,
+   "best": "none",
+   "urls": 2765
   },
   "yzzy.play-cdn14.com": {
    "direct": 403,
@@ -2445,16 +2455,6 @@
    "best": "proxy",
    "urls": 2119
   },
-  "yzzy1.play-cdn16.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2294
-  },
   "vod1.maowushi.com": {
    "direct": "overseas",
    "refer": null,
@@ -2463,7 +2463,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1654
+   "urls": 1661
   },
   "v.cdnlz11.com": {
    "direct": 404,
@@ -2495,15 +2495,15 @@
    "best": "proxy",
    "urls": 1956
   },
-  "v.lzcdn25.com": {
-   "direct": 404,
-   "refer": 404,
+  "yzzy.play-cdn8.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1852
+   "urls": 2554
   },
   "vip.lz-cdn12.com": {
    "direct": 404,
@@ -2515,7 +2515,7 @@
    "best": "proxy",
    "urls": 1538
   },
-  "cdn.yzzy28-play.com": {
+  "cdn.vvvip-plays33.cc": {
    "direct": 403,
    "refer": 403,
    "proxy": 200,
@@ -2523,7 +2523,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 2024
+   "urls": 2008
   },
   "vip.lz-cdn13.com": {
    "direct": 404,
@@ -2535,15 +2535,25 @@
    "best": "proxy",
    "urls": 1482
   },
-  "v2.yzzy5-play.com": {
+  "cdn.yzzy32-play.com": {
    "direct": 403,
    "refer": 403,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1887
+   "ok": false,
+   "best": "none",
+   "urls": 2643
+  },
+  "play.phimgood.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2604
   },
   "vod7.wgslsw.com": {
    "direct": "overseas",
@@ -2555,6 +2565,16 @@
    "best": "proxy",
    "urls": 1327
   },
+  "v2.yzzy5-play.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1887
+  },
   "vodcnd16.tix8opu.cn": {
    "direct": 200,
    "refer": null,
@@ -2563,25 +2583,6 @@
    "ok": true,
    "best": "direct",
    "urls": 1360
-  },
-  "vodcnd17.tix8opu.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1357
-  },
-  "vod8.wgslsw.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1313
   },
   "vod9.wgslsw.com": {
    "direct": "overseas",
@@ -2593,25 +2594,14 @@
    "best": "proxy",
    "urls": 1289
   },
-  "v.cdnlz21.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1684
-  },
-  "player.yzzyvip-35.com": {
-   "direct": 403,
-   "refer": 403,
+  "vodcnd17.tix8opu.cn": {
+   "direct": 200,
+   "refer": null,
    "proxy": 200,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": true,
-   "best": "proxy",
-   "urls": 1599
+   "best": "direct",
+   "urls": 1357
   },
   "v.cdnlz20.com": {
    "direct": 404,
@@ -2633,125 +2623,15 @@
    "best": "proxy",
    "urls": 1257
   },
-  "svip.high20-playback.com": {
-   "direct": 403,
-   "refer": 403,
+  "vod8.wgslsw.com": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1519
-  },
-  "v.cdnlz17.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1401
-  },
-  "yzzy.play-cdn12.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2112
-  },
-  "yzzy.play-cdn19.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1462
-  },
-  "vip.lz-cdn9.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1393
-  },
-  "yzzy.play-cdn13.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2016
-  },
-  "play.phimgood.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2604
-  },
-  "cdn.vvvip-plays33.cc": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2008
-  },
-  "vodcnd17.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 854
-  },
-  "vip.ffzy-play5.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2332
-  },
-  "bfeng11.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 906
-  },
-  "v.cdnlz9.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1060
+   "urls": 1313
   },
   "yzzy.play-cdn11.com": {
    "direct": 403,
@@ -2763,7 +2643,57 @@
    "best": "proxy",
    "urls": 1698
   },
-  "v.cdnlz29.com": {
+  "player.yzzyvip-35.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1599
+  },
+  "vip.lz-cdn9.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1393
+  },
+  "vip.ffzy-play5.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2332
+  },
+  "yzzy.play-cdn12.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2112
+  },
+  "svip.yyzy-play.vip": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1533
+  },
+  "v.cdnlz17.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 200,
@@ -2771,7 +2701,17 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 998
+   "urls": 1401
+  },
+  "yzzy.play-cdn13.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2016
   },
   "yzzy.play-cdn9.com": {
    "direct": 403,
@@ -2783,6 +2723,26 @@
    "best": "proxy",
    "urls": 1780
   },
+  "vip.dytt-play.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2051
+  },
+  "vodcnd17.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 854
+  },
   "vip.ffzy-online5.com": {
    "direct": 403,
    "refer": 403,
@@ -2793,34 +2753,25 @@
    "best": "none",
    "urls": 2090
   },
-  "bfeng10.com": {
+  "v.cdnlz9.com": {
    "direct": 404,
    "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 955
-  },
-  "vodcnd17.sbjxc.com": {
-   "direct": "overseas",
-   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 770
+   "urls": 1060
   },
-  "v10.baofeng10.com": {
-   "direct": 404,
-   "refer": 404,
+  "cdn1.yzzyhd-play.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1019
+   "urls": 1409
   },
   "vodcnd16.sbjxc.com": {
    "direct": "overseas",
@@ -2832,6 +2783,35 @@
    "best": "proxy",
    "urls": 799
   },
+  "bfeng10.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 955
+  },
+  "v10.baofeng10.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1019
+  },
+  "vodcnd17.sbjxc.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 770
+  },
   "v.lzcdn28.com": {
    "direct": 404,
    "refer": 404,
@@ -2842,7 +2822,36 @@
    "best": "proxy",
    "urls": 1190
   },
-  "v.cdnlz2.com": {
+  "fengbao12.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 835
+  },
+  "bfeng11.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 906
+  },
+  "cdn.yzzy28-play.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2024
+  },
+  "v.cdnlz13.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 200,
@@ -2850,7 +2859,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 860
+   "urls": 828
   },
   "vodcnd17.0jtv2.com": {
    "direct": "URLError",
@@ -2872,53 +2881,25 @@
    "best": "none",
    "urls": 619
   },
-  "svip.yyzy-play.vip": {
-   "direct": 403,
-   "refer": 403,
+  "v.cdnlz2.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1533
+   "urls": 860
   },
-  "v.fengbao14.com": {
-   "direct": 404,
-   "refer": 404,
+  "vip.dytt-movie.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 1287
-  },
-  "fengbao12.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 835
-  },
-  "svip.high25-playback.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1274
-  },
-  "v.cdnlz13.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 828
+   "urls": 2010
   },
   "v.cdnlz18.com": {
    "direct": "overseas",
@@ -2930,7 +2911,7 @@
    "best": "proxy",
    "urls": 551
   },
-  "svip.high24-playback.com": {
+  "cdn.yzzy27-play.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 200,
@@ -2938,27 +2919,27 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1455
+   "urls": 1315
   },
-  "vip.dytt-play.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2051
-  },
-  "vod.ffzy-bofang.com": {
-   "direct": "overseas",
-   "refer": null,
+  "v.cdnlz29.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 472
+   "urls": 998
+  },
+  "vvip.high26-playback.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1188
   },
   "v1.cdnlz1.com": {
    "direct": 404,
@@ -2970,15 +2951,25 @@
    "best": "proxy",
    "urls": 798
   },
-  "cdn1.yzzyhd-play.com": {
-   "direct": 403,
-   "refer": 403,
+  "vod.ffzy-bofang.com": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1409
+   "urls": 472
+  },
+  "p.b8bf.com": {
+   "direct": "UnicodeEncodeError",
+   "refer": "UnicodeEncodeError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 616
   },
   "v15.wsyzym3u8.com": {
    "direct": "overseas",
@@ -2990,6 +2981,26 @@
    "best": "proxy",
    "urls": 395
   },
+  "svip.high20-playback.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1519
+  },
+  "v.cdnlz14.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 584
+  },
   "vodcnd16.0jtv2.com": {
    "direct": "URLError",
    "refer": "URLError",
@@ -3000,15 +3011,63 @@
    "best": "none",
    "urls": 465
   },
-  "p.b8bf.com": {
-   "direct": "UnicodeEncodeError",
-   "refer": "UnicodeEncodeError",
+  "svip.high24-playback.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 616
+   "urls": 1455
+  },
+  "v.cdnlz4.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 456
+  },
+  "v.fengbao14.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1287
+  },
+  "v.fengbao11.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 696
+  },
+  "v.lzfile26.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 496
+  },
+  "v.cdnlz7.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 270
   },
   "vodcnd00.uvjtih.cn": {
    "direct": "URLError",
@@ -3018,25 +3077,6 @@
    "ok": false,
    "best": "none",
    "urls": 280
-  },
-  "v.fengbao11.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 696
-  },
-  "vip.dytt-movie.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2010
   },
   "tyyszywvod.com": {
    "direct": "RemoteDisconnected",
@@ -3058,35 +3098,6 @@
    "best": "proxy",
    "urls": 293
   },
-  "v.cdnlz14.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 584
-  },
-  "v.baofeng11.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 434
-  },
-  "cdn.yzzy27-play.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1315
-  },
   "hd.lz-cdn18.com": {
    "direct": "overseas",
    "refer": null,
@@ -3097,25 +3108,23 @@
    "best": "proxy",
    "urls": 244
   },
-  "v.lzfile26.com": {
+  "v.fengbao10.com": {
    "direct": 404,
    "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 496
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 456
   },
-  "yzzy.play-cdn18.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 768
+  "v.baofeng11.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 434
   },
   "v.lzcdn23.com": {
    "direct": 404,
@@ -3126,34 +3135,6 @@
    "ok": true,
    "best": "proxy",
    "urls": 312
-  },
-  "v.fengbao10.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 456
-  },
-  "v.cdnlz4.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 456
-  },
-  "fengbao13.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 485
   },
   "vodcnd01.tix8opu.cn": {
    "direct": "URLError",
@@ -3172,7 +3153,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 220
+   "urls": 221
+  },
+  "svip.high25-playback.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1274
   },
   "cdn.yzzy30-play.com": {
    "direct": 403,
@@ -3184,35 +3175,15 @@
    "best": "proxy",
    "urls": 910
   },
-  "v.cdnlz7.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "yzzy.play-cdn19.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 270
-  },
-  "svip.ryiplay21.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 128
-  },
-  "vod.guoluche.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 131
+   "ok": false,
+   "best": "none",
+   "urls": 1462
   },
   "v.cdnlz16.com": {
    "direct": 404,
@@ -3224,74 +3195,6 @@
    "best": "proxy",
    "urls": 220
   },
-  "vodcnd03.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 115
-  },
-  "v.cdnlz28.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 244
-  },
-  "vodcnd03.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 115
-  },
-  "v.baofeng10.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 219
-  },
-  "vvip.high26-playback.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1188
-  },
-  "lzcdn33v1.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 132
-  },
-  "vodcnd15.0jtv2.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 84
-  },
   "cdn.yzzyvip-32.com": {
    "direct": "overseas",
    "refer": null,
@@ -3302,45 +3205,25 @@
    "best": "none",
    "urls": 567
   },
-  "v.fengbao15.com": {
+  "fengbao13.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 202
+   "urls": 485
   },
-  "tvpull.dxhmt.cn:9081": {
-   "direct": 403,
-   "refer": 403,
+  "v.baofeng10.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 88
+   "urls": 219
   },
-  "v15.zuidazym3u8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 91
-  },
-  "vodcnd03.sbjxc.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 82
-  },
-  "player.yzzy37-play.vip": {
+  "yzzy.play-cdn18.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 200,
@@ -3348,60 +3231,21 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 173
+   "urls": 768
   },
-  "185.34.144.117:2100": {
+  "vod.guoluche.com": {
    "direct": "overseas",
    "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 74
-  },
-  "vodcnd13.0jtv2.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 76
-  },
-  "vodcnd11.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 80
-  },
-  "vip.lz15uu.com": {
-   "direct": 404,
-   "refer": 404,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 90
-  },
-  "vip.ffzy-video.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 865
+   "urls": 131
   },
   "v.cdnlz30.com": {
-   "direct": 404,
-   "refer": 404,
+   "direct": "overseas",
+   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
@@ -3409,7 +3253,7 @@
    "best": "proxy",
    "urls": 102
   },
-  "vodcnd11.ky32e.com": {
+  "vodcnd03.ky32e.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3417,7 +3261,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 62
+   "urls": 115
+  },
+  "svip.ryiplay21.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 128
   },
   "svip.high23-playback.com": {
    "direct": 403,
@@ -3429,35 +3283,14 @@
    "best": "proxy",
    "urls": 360
   },
-  "svip.high1-playback.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 388
-  },
-  "vod2.maowushi.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 80
-  },
-  "vodcnd11.sbjxc.com": {
+  "vodcnd03.tix8opu.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 52
+   "urls": 115
   },
   "cdn.power34play.vip": {
    "direct": 403,
@@ -3469,16 +3302,26 @@
    "best": "proxy",
    "urls": 432
   },
-  "vodcnd02.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "svip.high1-playback.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 388
+  },
+  "tvpull.dxhmt.cn:9081": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 56
+   "urls": 88
   },
-  "vodcnd01.0jtv2.com": {
+  "vodcnd03.sbjxc.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3486,9 +3329,38 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 43
+   "urls": 82
   },
-  "svipsvip.ffzy-online5.com": {
+  "vodcnd15.0jtv2.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 84
+  },
+  "v.fengbao15.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 202
+  },
+  "v.cdnlz28.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 244
+  },
+  "vip.ffzy-video.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -3496,7 +3368,86 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 558
+   "urls": 865
+  },
+  "185.34.144.117:2100": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 74
+  },
+  "v15.zuidazym3u8.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 96
+  },
+  "vod2.maowushi.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 80
+  },
+  "vodcnd13.0jtv2.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 76
+  },
+  "vip.lz15uu.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 90
+  },
+  "vodcnd11.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 80
+  },
+  "vodcnd11.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 62
+  },
+  "player.yzzy37-play.vip": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 173
   },
   "v.lzv22.com": {
    "direct": 404,
@@ -3518,12 +3469,119 @@
    "best": "none",
    "urls": 730
   },
+  "vodcnd02.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 56
+  },
+  "vodcnd11.sbjxc.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 52
+  },
+  "vodcnd01.0jtv2.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 43
+  },
+  "lzcdn33v1.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 132
+  },
+  "baofeng12.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 53
+  },
   "vodcnd13.ky32e.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
    "cn": false,
    "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 40
+  },
+  "svipsvip.ffzyread1.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 650
+  },
+  "svipsvip.ffzy-online5.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 558
+  },
+  "lzv34.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 72
+  },
+  "vodcnd02.0jtv2.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 34
+  },
+  "vodcnd02.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 36
+  },
+  "vodcnd08.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
    "ok": false,
    "best": "none",
    "urls": 40
@@ -3538,48 +3596,19 @@
    "best": "none",
    "urls": 36
   },
-  "svip.yzzy33-play.vip": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 83
-  },
-  "vodcnd02.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "cdn.yzzy34-play.com": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 36
+   "urls": 117
   },
-  "lzv34.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 72
-  },
-  "vodcnd08.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 40
-  },
-  "vodcnd02.0jtv2.com": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "107.150.60.122": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -3597,6 +3626,16 @@
    "best": "none",
    "urls": 34
   },
+  "svip.ryplay16.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 35
+  },
   "vodcnd09.tix8opu.cn": {
    "direct": "URLError",
    "refer": "URLError",
@@ -3605,24 +3644,6 @@
    "ok": false,
    "best": "none",
    "urls": 34
-  },
-  "baofeng12.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 53
-  },
-  "l.cztvcloud.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 59
   },
   "vodcnd08.0jtv2.com": {
    "direct": "URLError",
@@ -3634,35 +3655,15 @@
    "best": "none",
    "urls": 31
   },
-  "107.150.60.122": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 34
-  },
-  "vodcnd05.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 30
-  },
-  "svip.ryplay16.com": {
-   "direct": "overseas",
-   "refer": null,
+  "cdn14.yzzy-dy-cdn.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 35
+   "urls": 75
   },
   "vodcnd12.0jtv2.com": {
    "direct": "URLError",
@@ -3674,33 +3675,14 @@
    "best": "none",
    "urls": 30
   },
-  "cdn.yzzy34-play.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 117
-  },
-  "vodcnd05.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 30
-  },
-  "vodcnd13.tix8opu.cn": {
+  "ali-m-l.cztv.com": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
    "cn": true,
    "ok": true,
    "best": "direct",
-   "urls": 34
+   "urls": 31
   },
   "vodcnd10.ky32e.com": {
    "direct": "URLError",
@@ -3712,44 +3694,53 @@
    "best": "none",
    "urls": 28
   },
-  "vodcnd13.sbjxc.com": {
-   "direct": "overseas",
-   "refer": null,
+  "vodcnd05.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 30
+  },
+  "vodcnd05.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 30
+  },
+  "vodcnd08.sbjxc.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 25
+  },
+  "v.lzv40.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 32
+   "urls": 40
   },
-  "ali-m-l.cztv.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
+  "vodcnd07.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 32
-  },
-  "vodcnd01.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 22
-  },
-  "vodcnd10.sbjxc.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 24
+   "urls": 27
   },
   "vodcnd09.ky32e.com": {
    "direct": "URLError",
@@ -3761,7 +3752,16 @@
    "best": "none",
    "urls": 22
   },
-  "vodcnd08.sbjxc.com": {
+  "vodcnd13.tix8opu.cn": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 34
+  },
+  "vodcnd04.0jtv2.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3769,28 +3769,29 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 23
+   "urls": 24
   },
-  "cdn14.yzzy-dy-cdn.com": {
-   "direct": 403,
-   "refer": 403,
+  "vodcnd01.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 22
+  },
+  "vodcnd13.sbjxc.com": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 75
+   "urls": 32
   },
-  "vodcnd07.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 27
-  },
-  "vodcnd04.0jtv2.com": {
+  "vodcnd10.sbjxc.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3810,7 +3811,7 @@
    "best": "none",
    "urls": 22
   },
-  "svipsvip.ffzyread1.com": {
+  "vip.ffzy-play8.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -3818,7 +3819,17 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 650
+   "urls": 201
+  },
+  "svip.yzzy33-play.vip": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 83
   },
   "vodcnd10.tix8opu.cn": {
    "direct": "URLError",
@@ -3829,11 +3840,32 @@
    "best": "none",
    "urls": 24
   },
-  "vodcnd08.kunyu.com.cn": {
+  "ukzyvod5.ukubf7.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 120
+  },
+  "vip.dytt-broadcast.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 243
+  },
+  "vodcnd07.sbjxc.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 21
@@ -3848,36 +3880,16 @@
    "best": "none",
    "urls": 20
   },
-  "vodcnd07.ky32e.com": {
+  "vodcnd08.kunyu.com.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 20
-  },
-  "vodcnd07.sbjxc.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
    "urls": 21
   },
-  "120.76.248.139": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 19
-  },
-  "vodcnd01.sbjxc.com": {
+  "vodcnd07.ky32e.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3897,6 +3909,16 @@
    "best": "none",
    "urls": 20
   },
+  "play.dyttzyv.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 133
+  },
   "vodcnd09.kunyu.com.cn": {
    "direct": "URLError",
    "refer": "URLError",
@@ -3906,7 +3928,45 @@
    "best": "none",
    "urls": 20
   },
-  "vodcnd11.0jtv2.com": {
+  "vodcnd14.ky32e.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 18
+  },
+  "vodcnd01.sbjxc.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 20
+  },
+  "183.250.156.180:9999": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 18
+  },
+  "120.76.248.139": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 18
+  },
+  "vodcnd12.ky32e.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3926,17 +3986,17 @@
    "best": "none",
    "urls": 18
   },
-  "v.lzv40.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "hls-gateway.vpstv.net": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 40
+   "ok": false,
+   "best": "none",
+   "urls": 16
   },
-  "vodcnd12.ky32e.com": {
+  "vodcnd10.0jtv2.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -3944,25 +4004,6 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 18
-  },
-  "vodcnd14.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 18
-  },
-  "183.250.156.180:9999": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
    "urls": 18
   },
   "vodcnd14.tix8opu.cn": {
@@ -3974,27 +4015,7 @@
    "best": "direct",
    "urls": 18
   },
-  "cdn.yzzy33-play.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 42
-  },
-  "hls-gateway.vpstv.net": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 17
-  },
-  "vodcnd10.0jtv2.com": {
+  "vodcnd11.0jtv2.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -4003,6 +4024,16 @@
    "ok": false,
    "best": "none",
    "urls": 18
+  },
+  "ls.qingting.fm": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 21
   },
   "vodcnd04.ky32e.com": {
    "direct": "URLError",
@@ -4017,31 +4048,12 @@
   "v.lz15uu.com": {
    "direct": 404,
    "refer": 404,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 22
-  },
-  "vodcnd14.kunyu.com.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 16
-  },
-  "ls.qingting.fm": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 21
+   "urls": 22
   },
   "vodcnd14.sbjxc.com": {
    "direct": "overseas",
@@ -4062,15 +4074,14 @@
    "best": "none",
    "urls": 16
   },
-  "ukzyvod5.ukubf7.com": {
-   "direct": 403,
-   "refer": 403,
+  "vodcnd14.kunyu.com.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 120
+   "urls": 16
   },
   "live.264788.xyz": {
    "direct": "overseas",
@@ -4080,26 +4091,7 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 15
-  },
-  "vodcnd12.tix8opu.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 14
-  },
-  "zby.130519.xyz": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 18
+   "urls": 16
   },
   "vodcnd01.kunyu.com.cn": {
    "direct": "URLError",
@@ -4110,6 +4102,45 @@
    "best": "none",
    "urls": 13
   },
+  "198.204.228.26": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 12
+  },
+  "vodcnd12.tix8opu.cn": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 14
+  },
+  "svip.dyttplay1.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 76
+  },
+  "iptv.666230.xyz": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 11
+  },
   "vodcnd07.kunyu.com.cn": {
    "direct": "URLError",
    "refer": "URLError",
@@ -4119,16 +4150,6 @@
    "best": "none",
    "urls": 13
   },
-  "198.204.228.26": {
-   "direct": "overseas",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 12
-  },
   "r.jdshipin.com": {
    "direct": "overseas",
    "refer": null,
@@ -4137,14 +4158,23 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 12
+   "urls": 11
   },
-  "iptv.666230.xyz": {
+  "cdn.yzzy33-play.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 42
+  },
+  "vodcnd04.kunyu.com.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
    "urls": 11
@@ -4158,14 +4188,15 @@
    "best": "none",
    "urls": 10
   },
-  "vodcnd04.kunyu.com.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "ukzyll.ukubf6.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 11
+   "urls": 58
   },
   "vodcnd10.kunyu.com.cn": {
    "direct": "URLError",
@@ -4176,7 +4207,7 @@
    "best": "none",
    "urls": 10
   },
-  "vip.dytt-broadcast.com": {
+  "vip.dytt-look.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -4184,36 +4215,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 243
-  },
-  "vip.ffzy-play8.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 201
-  },
-  "play.dyttzyv.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 133
-  },
-  "vodcnd06.tix8opu.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 8
+   "urls": 87
   },
   "svip.ryiplay19.com": {
    "direct": "overseas",
@@ -4225,25 +4227,53 @@
    "best": "proxy",
    "urls": 9
   },
-  "v.lzcdn32.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "vodcnd03.0jtv2.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 12
+   "ok": false,
+   "best": "none",
+   "urls": 8
   },
-  "vodcnd12.sbjxc.com": {
-   "direct": "overseas",
+  "vodcnd06.tix8opu.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 8
+  },
+  "zby.130519.xyz": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 15
+  },
+  "ukzyvod4.ukubf7.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 41
+  },
+  "satellitepull.cnr.cn": {
+   "direct": 200,
    "refer": null,
    "proxy": 200,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": true,
-   "best": "proxy",
-   "urls": 8
+   "best": "direct",
+   "urls": 9
   },
   "vodcnd05.0jtv2.com": {
    "direct": "URLError",
@@ -4255,14 +4285,24 @@
    "best": "none",
    "urls": 8
   },
-  "gslbmgsplive.miguvideo.com": {
-   "direct": 660,
-   "refer": 660,
-   "proxy": 502,
+  "vodcnd12.sbjxc.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 8
+  },
+  "jwcdnqx.hebyun.com.cn": {
+   "direct": 200,
+   "refer": 404,
+   "proxy": 200,
    "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 16
+   "ok": true,
+   "best": "direct",
+   "urls": 21
   },
   "vodcnd07.0jtv2.com": {
    "direct": "URLError",
@@ -4274,7 +4314,7 @@
    "best": "none",
    "urls": 7
   },
-  "vodcnd03.0jtv2.com": {
+  "xlzycdn1.sy-precise.com:65": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -4282,26 +4322,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 8
-  },
-  "vodcnd00.0jtv2.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 7
-  },
-  "jwcdnqx.hebyun.com.cn": {
-   "direct": 200,
-   "refer": 404,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 21
+   "urls": 6
   },
   "vodcnd06.sbjxc.com": {
    "direct": "URLError",
@@ -4313,7 +4334,16 @@
    "best": "none",
    "urls": 6
   },
-  "xlzycdn1.sy-precise.com:65": {
+  "gslbmgsplive.miguvideo.com": {
+   "direct": 660,
+   "refer": 660,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 17
+  },
+  "vodcnd00.0jtv2.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -4321,56 +4351,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 6
-  },
-  "satellitepull.cnr.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 8
-  },
-  "mgtv.ottiptv.cc": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 9
-  },
-  "ukzyll.ukubf6.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 58
-  },
-  "svip.high26-playback.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 13
-  },
-  "svip.dyttplay1.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 76
+   "urls": 7
   },
   "204.12.221.218:8181": {
    "direct": "overseas",
@@ -4382,6 +4363,36 @@
    "best": "none",
    "urls": 5
   },
+  "svip.high26-playback.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 13
+  },
+  "v.lzcdn32.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 12
+  },
+  "stream.hrbtv.net": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 6
+  },
   "192.151.150.154": {
    "direct": "overseas",
    "refer": null,
@@ -4392,14 +4403,14 @@
    "best": "none",
    "urls": 5
   },
-  "stream.thmz.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
+  "play.kankanlive.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
    "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 15
+   "ok": true,
+   "best": "direct",
+   "urls": 8
   },
   "livealone302.iqilu.com": {
    "direct": 403,
@@ -4411,14 +4422,14 @@
    "best": "none",
    "urls": 6
   },
-  "play.kankanlive.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
+  "vodcnd11.kunyu.com.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 8
+   "ok": false,
+   "best": "none",
+   "urls": 5
   },
   "localhost:2100": {
    "direct": "URLError",
@@ -4430,21 +4441,32 @@
    "best": "none",
    "urls": 4
   },
-  "cdn15.yzzy-dy-cdn.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
+  "mgtv.ottiptv.cc": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 13
+   "ok": false,
+   "best": "none",
+   "urls": 9
   },
-  "vodcnd11.kunyu.com.cn": {
+  "vodcnd06.ky32e.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4
+  },
+  "liveout.xntv.tv": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 5
@@ -4459,16 +4481,7 @@
    "best": "none",
    "urls": 4
   },
-  "stream.hrbtv.net": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 6
-  },
-  "ukzyvod4.ukubf7.com": {
+  "v.lzv41.com": {
    "direct": 403,
    "refer": 403,
    "proxy": 502,
@@ -4476,15 +4489,16 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 41
+   "urls": 44
   },
   "live-auth.51kandianshi.com": {
-   "direct": 200,
+   "direct": "overseas",
    "refer": null,
    "proxy": 200,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": true,
-   "best": "direct",
+   "best": "proxy",
    "urls": 5
   },
   "v.lzcdn34.com": {
@@ -4496,36 +4510,6 @@
    "ok": true,
    "best": "proxy",
    "urls": 7
-  },
-  "liveout.xntv.tv": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 5
-  },
-  "vip.dytt-look.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 87
-  },
-  "vodcnd06.ky32e.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4
   },
   "vodcnd06.kunyu.com.cn": {
    "direct": "URLError",
@@ -4541,6 +4525,54 @@
    "refer": "URLError",
    "proxy": 502,
    "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4
+  },
+  "stream.thmz.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 15
+  },
+  "vodcnd03.wyfkg.cn": {
+   "direct": 204,
+   "refer": null,
+   "proxy": 204,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 4
+  },
+  "vip.lz-cdn5.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 4
+  },
+  "v6.kuaioss.com": {
+   "direct": "overseas",
+   "refer": 200,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "refer",
+   "urls": 4
+  },
+  "vodcnd03.otkbl.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 4
@@ -4564,45 +4596,15 @@
    "best": "none",
    "urls": 4
   },
-  "vodcnd03.otkbl.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4
-  },
-  "38.64.72.148:80": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4
-  },
-  "vip.lz-cdn5.com": {
-   "direct": 404,
-   "refer": 404,
+  "cdn15.yzzy-dy-cdn.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 4
-  },
-  "v.lzv41.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 44
+   "urls": 13
   },
   "live1.habctv.com": {
    "direct": "URLError",
@@ -4614,15 +4616,15 @@
    "best": "none",
    "urls": 4
   },
-  "v6.kuaioss.com": {
-   "direct": "overseas",
-   "refer": 200,
+  "vod.ffzy-plays50.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "refer",
-   "urls": 4
+   "ok": false,
+   "best": "none",
+   "urls": 21
   },
   "0472.org": {
    "direct": "overseas",
@@ -4644,15 +4646,6 @@
    "best": "none",
    "urls": 3
   },
-  "play1-qk.nmtv.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 4
-  },
   "tencentplay.gztv.com": {
    "direct": 200,
    "refer": null,
@@ -4670,6 +4663,26 @@
    "overseas": true,
    "ok": false,
    "best": "none",
+   "urls": 4
+  },
+  "vodcnd11.myrqsb.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4
+  },
+  "zbbf2.ahbztv.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
    "urls": 4
   },
   "t.061899.xyz": {
@@ -4692,9 +4705,9 @@
    "best": "none",
    "urls": 3
   },
-  "vodcnd09.rsfcxq.com": {
-   "direct": 404,
-   "refer": 404,
+  "23.224.119.162": {
+   "direct": "overseas",
+   "refer": null,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -4702,9 +4715,9 @@
    "best": "none",
    "urls": 3
   },
-  "23.224.119.162": {
-   "direct": "overseas",
-   "refer": null,
+  "vodcnd09.rsfcxq.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -4722,15 +4735,34 @@
    "best": "none",
    "urls": 3
   },
-  "zbbf2.ahbztv.com": {
+  "v5.kuaioss.com": {
    "direct": "overseas",
    "refer": null,
-   "proxy": 200,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "live.spccmc.com:90": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
    "ok": true,
-   "best": "proxy",
+   "best": "direct",
    "urls": 4
+  },
+  "38.64.72.148:80": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
   },
   "v1.qrssuv.com": {
    "direct": "URLError",
@@ -4742,34 +4774,14 @@
    "best": "none",
    "urls": 3
   },
-  "v5.kuaioss.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
-  },
-  "live.zohi.tv": {
+  "vodcnd05.wyfkg.cn": {
    "direct": 200,
    "refer": null,
-   "proxy": 200,
+   "proxy": 204,
    "cn": true,
    "ok": true,
    "best": "direct",
    "urls": 3
-  },
-  "vod.ffzy-plays50.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 21
   },
   "php.jdshipin.com:8880": {
    "direct": "overseas",
@@ -4781,26 +4793,17 @@
    "best": "proxy",
    "urls": 3
   },
-  "vodcnd11.myrqsb.com": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "38.64.72.148": {
+   "direct": "overseas",
+   "refer": 404,
    "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4
-  },
-  "hzcm-live.media.hugd.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
    "urls": 3
   },
-  "nklive.nbs.cn": {
+  "hzcm-live.media.hugd.com": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -4818,14 +4821,14 @@
    "best": "direct",
    "urls": 3
   },
-  "vodcnd03.wyfkg.cn": {
+  "live.zohi.tv": {
    "direct": 200,
    "refer": null,
-   "proxy": 502,
+   "proxy": 200,
    "cn": true,
    "ok": true,
    "best": "direct",
-   "urls": 4
+   "urls": 3
   },
   "file.ysxtv.cn": {
    "direct": 200,
@@ -4856,34 +4859,6 @@
    "best": "none",
    "urls": 6
   },
-  "jwliveqxzb.hebyun.com.cn": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
-  },
-  "epg.pw": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 3
-  },
-  "vodcnd05.wyfkg.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 3
-  },
   "php.jdshipin.com": {
    "direct": "overseas",
    "refer": "URLError",
@@ -4892,7 +4867,26 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 10
+   "urls": 11
+  },
+  "185.92.188.176:2100": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 72
+  },
+  "jwliveqxzb.hebyun.com.cn": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
   },
   "jrlive.jrntv.com": {
    "direct": 200,
@@ -4912,16 +4906,6 @@
    "best": "direct",
    "urls": 3
   },
-  "vodcnd03.3rut0.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
   "stream8.jlntv.cn": {
    "direct": 200,
    "refer": null,
@@ -4931,38 +4915,9 @@
    "best": "direct",
    "urls": 3
   },
-  "vodcnd14.myrqsb.com": {
+  "vodcnd03.3rut0.com": {
    "direct": "URLError",
    "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "vodcnd11.rsfcxq.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "zb-live.ynurl.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
-  },
-  "cnppvodcdn.ajupf.com": {
-   "direct": "InvalidURL",
-   "refer": "InvalidURL",
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -4976,6 +4931,54 @@
    "proxy": 502,
    "cn": false,
    "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "l.cztvcloud.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 59
+  },
+  "vodcnd11.rsfcxq.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "vodcnd14.myrqsb.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "cnppvodcdn.ajupf.com": {
+   "direct": "InvalidURL",
+   "refer": "InvalidURL",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "zb-live.ynurl.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": true,
    "ok": false,
    "best": "none",
    "urls": 3
@@ -4999,7 +5002,7 @@
    "best": "proxy",
    "urls": 2
   },
-  "185.92.188.176:2100": {
+  "migu.188766.xyz": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -5007,7 +5010,7 @@
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 72
+   "urls": 19
   },
   "185.92.188.186:2100": {
    "direct": "URLError",
@@ -5029,15 +5032,14 @@
    "best": "none",
    "urls": 2
   },
-  "migu.188766.xyz": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "play1-qk.nmtv.cn": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 19
+   "urls": 3
   },
   "vodcnd02.oag7h.com": {
    "direct": "URLError",
@@ -5059,33 +5061,13 @@
    "best": "none",
    "urls": 2
   },
-  "vodcnd10.myrqsb.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
   "vodcnd02.wyfkg.cn": {
-   "direct": 200,
+   "direct": 204,
    "refer": null,
-   "proxy": 502,
+   "proxy": 204,
    "cn": true,
    "ok": true,
    "best": "direct",
-   "urls": 2
-  },
-  "vodcnd01.otkbl.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
    "urls": 2
   },
   "svip.ryplay13.com": {
@@ -5098,6 +5080,26 @@
    "best": "proxy",
    "urls": 2
   },
+  "vodcnd01.otkbl.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "vodcnd10.myrqsb.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
   "vodcnd14.rsfcxq.com": {
    "direct": 404,
    "refer": 404,
@@ -5107,6 +5109,16 @@
    "ok": false,
    "best": "none",
    "urls": 2
+  },
+  "vod1.bdzybf7.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4
   },
   "vod1.wxjyedu.com": {
    "direct": "URLError",
@@ -5127,27 +5139,7 @@
    "best": "none",
    "urls": 2
   },
-  "vod1.bdzybf7.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4
-  },
-  "pptv.1080tg.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 7
-  },
-  "b.lzfile32.com": {
+  "v1.lzcdn32.com": {
    "direct": 404,
    "refer": 404,
    "proxy": 200,
@@ -5157,9 +5149,29 @@
    "best": "proxy",
    "urls": 2
   },
+  "vodcnd03.trjho.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
   "vod1.ltzyplay.com": {
    "direct": "URLError",
    "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "b.lzfile32.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -5187,7 +5199,27 @@
    "best": "none",
    "urls": 2
   },
-  "vodcnd03.trjho.com": {
+  "cdn16.yzzy-kb-cdn.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 2
+  },
+  "104.152.209.49:8181": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "[2409:8087:8:21::18]:6610": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -5217,26 +5249,6 @@
    "best": "proxy",
    "urls": 2
   },
-  "[2409:8087:8:21::18]:6610": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "104.152.209.49:8181": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
   "112.27.5.218:9901": {
    "direct": 200,
    "refer": null,
@@ -5256,24 +5268,34 @@
    "best": "none",
    "urls": 2
   },
-  "v1.lzcdn32.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 200,
+  "38.75.136.137:98": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": true,
-   "best": "proxy",
+   "ok": false,
+   "best": "none",
    "urls": 2
   },
-  "live.xysrmt.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
+  "110.153.180.106:55555": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 2
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "stream1.freetv.fun": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
+   "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 255
   },
   "p2hs.vzan.com": {
    "direct": 200,
@@ -5294,6 +5316,24 @@
    "best": "none",
    "urls": 2
   },
+  "live.xysrmt.cn": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 2
+  },
+  "nklive.nbs.cn": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 2
+  },
   "lianshui-tv-hls.cm.jstv.com": {
    "direct": "overseas",
    "refer": null,
@@ -5302,6 +5342,15 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
+   "urls": 2
+  },
+  "live.iwcmt.cn:90": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
    "urls": 2
   },
   "pulls.myun.tv": {
@@ -5313,7 +5362,7 @@
    "best": "direct",
    "urls": 2
   },
-  "live.iwcmt.cn:90": {
+  "live.zzyxxw.com:85": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -5332,16 +5381,6 @@
    "best": "proxy",
    "urls": 2
   },
-  "cdn16.yzzy-kb-cdn.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 2
-  },
   "m3u8channel.ganzitv.com": {
    "direct": 200,
    "refer": null,
@@ -5350,24 +5389,6 @@
    "ok": true,
    "best": "direct",
    "urls": 2
-  },
-  "live.zzyxxw.com:85": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 2
-  },
-  "110.153.180.106:55555": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
   },
   "p2.vzan.com": {
    "direct": "overseas",
@@ -5378,6 +5399,16 @@
    "ok": true,
    "best": "proxy",
    "urls": 2
+  },
+  "pptv.1080tg.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 7
   },
   "www.guzhenm.com:7001": {
    "direct": 200,
@@ -5398,24 +5429,14 @@
    "best": "none",
    "urls": 2
   },
-  "jwplay.hebyun.com.cn": {
+  "live.qthnews.org.cn:1935": {
    "direct": 200,
-   "refer": 404,
+   "refer": null,
    "proxy": 200,
    "cn": true,
    "ok": true,
    "best": "direct",
    "urls": 2
-  },
-  "stream1.freetv.fun": {
-   "direct": "TimeoutError",
-   "refer": "TimeoutError",
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 251
   },
   "7612-5516-affc-d88b.kylintv.tv": {
    "direct": "URLError",
@@ -5427,19 +5448,9 @@
    "best": "none",
    "urls": 2
   },
-  "38.64.72.148": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "live.qthnews.org.cn:1935": {
+  "jwplay.hebyun.com.cn": {
    "direct": 200,
-   "refer": null,
+   "refer": 404,
    "proxy": 200,
    "cn": true,
    "ok": true,
@@ -5465,15 +5476,15 @@
    "best": "proxy",
    "urls": 1
   },
-  "v11.qsstvw.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
+  "t.freetv.fun": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
+   "proxy": "TimeoutError",
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 1
+   "urls": 18
   },
   "v9.qsstvw.com": {
    "direct": 403,
@@ -5505,18 +5516,9 @@
    "best": "none",
    "urls": 1
   },
-  "hwapi.yntv.net": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 2
-  },
-  "v5.mzxay.com": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "v11.qsstvw.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -5524,9 +5526,29 @@
    "best": "none",
    "urls": 1
   },
+  "v6.qrssv.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
   "www.ukuzy.com": {
    "direct": "overseas",
    "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "v5.mzxay.com": {
+   "direct": "URLError",
+   "refer": "URLError",
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -5545,44 +5567,33 @@
    "urls": 1
   },
   "upload.wikimedia.org": {
-   "direct": "overseas",
-   "refer": null,
+   "direct": 429,
+   "refer": 200,
    "proxy": 200,
    "cn": false,
    "overseas": true,
    "ok": true,
-   "best": "proxy",
+   "best": "refer",
    "urls": 1
   },
   "v8.kuaioss.com": {
-   "direct": "overseas",
-   "refer": null,
+   "direct": 401,
+   "refer": 200,
    "proxy": 502,
    "cn": false,
    "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "cdn2.vipzyk-video.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
    "ok": true,
-   "best": "proxy",
+   "best": "refer",
    "urls": 1
   },
-  "t.freetv.fun": {
-   "direct": "TimeoutError",
-   "refer": "TimeoutError",
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 19
+  "hwapi.yntv.net": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 2
   },
   "v4.qsstvw.com": {
    "direct": 403,
@@ -5623,14 +5634,25 @@
    "best": "none",
    "urls": 1
   },
-  "live.chinacert.cftest5.cn": {
-   "direct": "TimeoutError",
-   "refer": "TimeoutError",
-   "proxy": "TimeoutError",
-   "cn": true,
+  "cdn2.vipzyk-video.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
+  },
+  "kan-xhzy.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 9
+   "urls": 1
   },
   "v10.vwwwxy.com": {
    "direct": "URLError",
@@ -5661,25 +5683,15 @@
    "best": "none",
    "urls": 1
   },
-  "vodcnd04.cqqjk.com": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "epg.pw": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
    "proxy": "TimeoutError",
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4
-  },
-  "43.251.226.89:8080": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
+   "urls": 5
   },
   "https:": {
    "direct": "URLError",
@@ -5691,15 +5703,14 @@
    "best": "none",
    "urls": 1
   },
-  "v4.tlkqc.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
+  "live.chinacert.cftest5.cn": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
+   "proxy": "TimeoutError",
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 1
+   "urls": 9
   },
   "vodcnd03.3rut.com": {
    "direct": "URLError",
@@ -5711,23 +5722,35 @@
    "best": "none",
    "urls": 1
   },
-  "iptv.huuc.edu.cn": {
+  "vodcnd04.cqqjk.com": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": "TimeoutError",
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 4
   },
-  "m3u8.channel.dzsm.com": {
+  "v4.tlkqc.com": {
    "direct": "URLError",
    "refer": "URLError",
-   "proxy": "TimeoutError",
-   "cn": true,
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 4
+   "urls": 1
+  },
+  "player.yzzyssvip-36.com": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
   },
   "cdn6.vipzyk-video.com": {
    "direct": 403,
@@ -5739,18 +5762,19 @@
    "best": "proxy",
    "urls": 1
   },
-  "live.spccmc.com:90": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": "TimeoutError",
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 4
-  },
   "vodcnd09.myqqd.com": {
    "direct": "URLError",
    "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "vip.lz-cdn2.com": {
+   "direct": 404,
+   "refer": 404,
    "proxy": 502,
    "cn": false,
    "overseas": true,
@@ -5767,29 +5791,9 @@
    "best": "none",
    "urls": 1
   },
-  "v8.qrssv.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "kan-xhzy.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "vip.lz-cdn2.com": {
-   "direct": 404,
-   "refer": 404,
+  "cdn4.vipzyk-video.com": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 200,
    "cn": false,
    "overseas": true,
@@ -5797,15 +5801,14 @@
    "best": "proxy",
    "urls": 1
   },
-  "v6.qrssv.com": {
+  "iptv.huuc.edu.cn": {
    "direct": "URLError",
    "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
+   "proxy": "TimeoutError",
+   "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 2
+   "urls": 4
   },
   "218.13.170.98:9901": {
    "direct": 200,
@@ -5826,46 +5829,26 @@
    "best": "none",
    "urls": 1
   },
-  "cdn4.vipzyk-video.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
+  "m3u8.channel.dzsm.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 4
   },
   "173.208.212.130:8181": {
-   "direct": "overseas",
-   "refer": null,
+   "direct": "URLError",
+   "refer": "URLError",
    "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 1
-  },
-  "z.b.bkpcp.top": {
-   "direct": "TimeoutError",
-   "refer": "TimeoutError",
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
   },
   "221.7.175.154:8445": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "183.11.239.36:808": {
    "direct": 200,
    "refer": null,
    "proxy": 502,
@@ -5883,15 +5866,24 @@
    "best": "direct",
    "urls": 1
   },
-  "goo.bkpcp.top": {
-   "direct": "TimeoutError",
-   "refer": "TimeoutError",
-   "proxy": "TimeoutError",
+  "hlsal-ldvt.qing.mgtv.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "play-sh13.quklive.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
    "cn": false,
    "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
   },
   "[2409:8087:1a15:10d1::33]": {
    "direct": "URLError",
@@ -5923,13 +5915,109 @@
    "best": "none",
    "urls": 1
   },
-  "hlsal-ldvt.qing.mgtv.com": {
+  "event.pull.hebtv.com": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
    "cn": true,
    "ok": true,
    "best": "direct",
+   "urls": 1
+  },
+  "z.b.bkpcp.top": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
+   "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "[2409:8087:5e01:24::16]:6610": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "goo.bkpcp.top": {
+   "direct": "TimeoutError",
+   "refer": "TimeoutError",
+   "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "live.hyxrmt.com:85": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "43.251.226.89:8080": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "v8.qrssv.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "pili-live-hls.wdit.com.cn": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "live.wanyuannews.com": {
+   "direct": 304,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "m3u8channel.yunxya.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "v11.qrssv.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
    "urls": 1
   },
   "162.209.204.42:2100": {
@@ -5942,100 +6030,6 @@
    "best": "none",
    "urls": 1
   },
-  "[2409:8087:5e01:24::16]:6610": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "play-sh13.quklive.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "event.pull.hebtv.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "player.yzzyssvip-36.com": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "live.hyxrmt.com:85": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": "TimeoutError",
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 3
-  },
-  "38.75.136.137:98": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "tvfile.jyrmt.cn:80": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "live.wanyuannews.com": {
-   "direct": 304,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "pili-live-hls.wdit.com.cn": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "m3u8channel.yunxya.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
   "shuyang-tv-hls.cm.jstv.com": {
    "direct": "overseas",
    "refer": null,
@@ -6046,11 +6040,22 @@
    "best": "proxy",
    "urls": 1
   },
-  "wanzhoulive.cbg.cn:8017": {
-   "direct": 400,
-   "refer": 400,
+  "v5.qrssv.com": {
+   "direct": "URLError",
+   "refer": "URLError",
    "proxy": 502,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "lianshui-tv-hls.cm.jstv.com:443": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": false,
+   "overseas": true,
    "ok": false,
    "best": "none",
    "urls": 1
@@ -6063,25 +6068,6 @@
    "overseas": true,
    "ok": true,
    "best": "proxy",
-   "urls": 1
-  },
-  "zjtv-wshls.homecdn.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "lianshui-tv-hls.cm.jstv.com:443": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
    "urls": 1
   },
   "m3u8.channel.wsrtv.com.cn": {
@@ -6112,7 +6098,25 @@
    "best": "none",
    "urls": 1
   },
-  "hls.nntv.cn": {
+  "hls.gstv.com.cn": {
+   "direct": 403,
+   "refer": 404,
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 3
+  },
+  "wanzhoulive.cbg.cn:8017": {
+   "direct": 400,
+   "refer": 400,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "m3u8channel-bx.yunxya.com": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6130,15 +6134,6 @@
    "best": "direct",
    "urls": 1
   },
-  "m3u8channel-bx.yunxya.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
   "huaiyin-tv-replay.cm.jstv.com": {
    "direct": 500,
    "refer": 500,
@@ -6148,16 +6143,7 @@
    "best": "none",
    "urls": 1
   },
-  "tvpull.smartwq.cn": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "m3u8channel-yj.yunxya.com": {
+  "hls.nntv.cn": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6186,26 +6172,26 @@
    "best": "none",
    "urls": 1
   },
-  "cdn1.hbkfdj.com:65": {
+  "tvpull.smartwq.cn": {
+   "direct": 403,
+   "refer": 403,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "v2.1080tg.com": {
    "direct": "URLError",
    "refer": "URLError",
-   "proxy": "TimeoutError",
+   "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
    "best": "none",
-   "urls": 2
-  },
-  "qcfile.qcrmt.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
    "urls": 1
   },
-  "live.zzyxxw.com:2443": {
+  "qcfile.qcrmt.com": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6224,7 +6210,7 @@
    "best": "none",
    "urls": 1
   },
-  "v2.1080tg.com": {
+  "207.56.13.146:81": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": 502,
@@ -6234,10 +6220,48 @@
    "best": "none",
    "urls": 1
   },
-  "v11.qrssv.com": {
+  "live.zzyxxw.com:2443": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "cdn1.hbkfdj.com:65": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "play.yunxya.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
+  },
+  "111.59.139.82:11888": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "1.94.31.214": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 502,
    "cn": false,
    "overseas": true,
    "ok": false,
@@ -6253,26 +6277,6 @@
    "best": "direct",
    "urls": 1
   },
-  "play.yunxya.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "1.94.31.214": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
   "dxtx.hntv.tv": {
    "direct": 200,
    "refer": null,
@@ -6280,62 +6284,6 @@
    "cn": true,
    "ok": true,
    "best": "direct",
-   "urls": 1
-  },
-  "207.56.13.146:81": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "v5.qrssv.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "111.59.139.82:11888": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "jwplay.hebyun.com.cn:443": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "hplayer1.juyun.tv": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "111.53.96.67:8081": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
    "urls": 1
   },
   "gxyd.484947.xyz": {
@@ -6348,7 +6296,25 @@
    "best": "none",
    "urls": 1
   },
-  "dspdhls.appcoo.com:8888": {
+  "111.53.96.67:8081": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "hplayer1.juyun.tv": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "jwplay.hebyun.com.cn:443": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6367,6 +6333,15 @@
    "best": "none",
    "urls": 1
   },
+  "123.146.162.24:8017": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
   "live.lalifeier.eu.org": {
    "direct": 403,
    "refer": 403,
@@ -6377,26 +6352,25 @@
    "best": "none",
    "urls": 1
   },
-  "lbyzztfe.live.sxmty.com": {
-   "direct": "overseas",
+  "zjtv-wshls.homecdn.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "srs.iyb983.cn:443": {
+   "direct": 200,
    "refer": null,
    "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "123.146.162.24:8017": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 502,
    "cn": true,
-   "ok": false,
-   "best": "none",
+   "ok": true,
+   "best": "direct",
    "urls": 1
   },
-  "qmmqvzoz.live.sxmty.com": {
+  "hplayer1.juyun.tv:80": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6425,10 +6399,10 @@
    "best": "none",
    "urls": 1
   },
-  "hplayer1.juyun.tv:80": {
+  "cm-wshls.homecdn.com": {
    "direct": 200,
    "refer": null,
-   "proxy": 200,
+   "proxy": "TimeoutError",
    "cn": true,
    "ok": true,
    "best": "direct",
@@ -6444,13 +6418,13 @@
    "best": "none",
    "urls": 1
   },
-  "srs.iyb983.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
+  "test1.live.sdetv.com.cn": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
    "cn": true,
-   "ok": true,
-   "best": "direct",
+   "ok": false,
+   "best": "none",
    "urls": 1
   },
   "[2409:8087:1a01:df::4059]:80": {
@@ -6493,35 +6467,7 @@
    "best": "none",
    "urls": 1
   },
-  "uzoiczhh.live.sxmty.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "test1.live.sdetv.com.cn": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "raw.githubusercontent.com": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "srs.iyb983.cn:443": {
+  "srs.iyb983.cn": {
    "direct": 200,
    "refer": null,
    "proxy": 200,
@@ -6537,6 +6483,24 @@
    "cn": true,
    "ok": true,
    "best": "direct",
+   "urls": 1
+  },
+  "iptv.cdn.ha.chinamobile.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 10
+  },
+  "lxfile.lxxcb.cn:80": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "proxy",
    "urls": 1
   },
   "31.43.191.125:8080": {
@@ -6579,24 +6543,6 @@
    "best": "none",
    "urls": 1
   },
-  "60.222.246.220:19433": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "play1-qk.nmtv.cn:80": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
   "5ddce30eb4b55.streamlock.net": {
    "direct": 200,
    "refer": null,
@@ -6606,22 +6552,22 @@
    "best": "direct",
    "urls": 1
   },
-  "channel.wcrmt.cn:80": {
-   "direct": "URLError",
-   "refer": "URLError",
+  "60.222.246.220:19433": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "stream10.jlntv.cn": {
+   "direct": 200,
+   "refer": null,
    "proxy": 200,
    "cn": true,
    "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "live-cmvideo.cmread.com:80": {
-   "direct": 403,
-   "refer": 403,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
+   "best": "direct",
    "urls": 1
   },
   "tv.pull.hebtv.com": {
@@ -6633,40 +6579,13 @@
    "best": "none",
    "urls": 1
   },
-  "iptv.cdn.ha.chinamobile.com": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": "TimeoutError",
+  "play1-qk.nmtv.cn:80": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 10
-  },
-  "stream10.jlntv.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "lxfile.lxxcb.cn:80": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "lxfile.lxxcb.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
    "urls": 1
   },
   "stream.sun0769.com": {
@@ -6679,119 +6598,9 @@
    "best": "proxy",
    "urls": 1
   },
-  "59.175.226.142:280": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "zb.gxlbamc.com:1935": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "stream11.jlntv.cn": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "play.jinnantv.top": {
-   "direct": "overseas",
-   "refer": null,
-   "proxy": 200,
-   "cn": false,
-   "overseas": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
-  "218.84.127.245:1026": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "liveout.btzx.com.cn": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "222.179.42.129:8181": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "1yp7hc5p.live.sxmty.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "183.64.174.171:40123": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 502,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "ali-vl.cztv.com": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "www.wxhcgbds.com:8081": {
-   "direct": 200,
-   "refer": null,
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "direct",
-   "urls": 1
-  },
-  "devlivepull.migucloud.com": {
-   "direct": 404,
-   "refer": 404,
-   "proxy": "TimeoutError",
-   "cn": false,
-   "overseas": true,
-   "ok": false,
-   "best": "none",
-   "urls": 2
-  },
-  "livehls1.appcoo.com": {
-   "direct": 502,
-   "refer": 502,
+  "live-cmvideo.cmread.com:80": {
+   "direct": 403,
+   "refer": 403,
    "proxy": 502,
    "cn": true,
    "ok": false,
@@ -6807,6 +6616,15 @@
    "best": "none",
    "urls": 1
   },
+  "m3u8channel-yj.yunxya.com": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
   "ottrrs.hl.chinamobile.com": {
    "direct": "URLError",
    "refer": "URLError",
@@ -6816,19 +6634,120 @@
    "best": "none",
    "urls": 1
   },
-  "hls.gstv.com.cn": {
-   "direct": 403,
+  "stream11.jlntv.cn": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "59.175.226.142:280": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "devlivepull.migucloud.com": {
+   "direct": 404,
    "refer": 404,
    "proxy": "TimeoutError",
+   "cn": false,
+   "overseas": true,
+   "ok": false,
+   "best": "none",
+   "urls": 2
+  },
+  "zb.gxlbamc.com:1935": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "218.84.127.245:1026": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "play.jinnantv.top": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
+  },
+  "222.179.42.129:8181": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "livehls1.appcoo.com": {
+   "direct": 502,
+   "refer": 502,
+   "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
-   "urls": 3
+   "urls": 1
   },
-  "124.88.144.73:1935": {
+  "lxfile.lxxcb.cn": {
    "direct": "URLError",
    "refer": "URLError",
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
+  },
+  "183.64.174.171:40123": {
+   "direct": 200,
+   "refer": null,
    "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "1yp7hc5p.live.sxmty.com": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "www.wxhcgbds.com:8081": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "channel.wcrmt.cn:80": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
    "cn": true,
    "ok": false,
    "best": "none",
@@ -6843,19 +6762,19 @@
    "best": "none",
    "urls": 1
   },
-  "tvfile.jjrm.org.cn": {
-   "direct": "URLError",
-   "refer": "URLError",
-   "proxy": 200,
-   "cn": true,
-   "ok": true,
-   "best": "proxy",
-   "urls": 1
-  },
   "palive.patv123.com:8091": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "124.88.144.73:1935": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
@@ -6870,6 +6789,15 @@
    "ok": false,
    "best": "none",
    "urls": 2
+  },
+  "tvfile.jjrm.org.cn": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
   },
   "v14.yuglf.com": {
    "direct": "URLError",
@@ -6918,13 +6846,23 @@
    "best": "none",
    "urls": 1
   },
-  "cm-wshls.homecdn.com": {
+  "qmmqvzoz.live.sxmty.com": {
    "direct": "URLError",
-   "refer": "URLError",
+   "refer": 200,
    "proxy": 200,
-   "cn": true,
+   "cn": false,
+   "overseas": true,
    "ok": true,
-   "best": "proxy",
+   "best": "refer",
+   "urls": 1
+  },
+  "uzoiczhh.live.sxmty.com": {
+   "direct": "URLError",
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
    "urls": 1
   },
   "yp.qqqtv.top": {
@@ -6936,6 +6874,34 @@
    "best": "none",
    "urls": 1
   },
+  "l2fpdktp.live.sxmty.com": {
+   "direct": "URLError",
+   "refer": 200,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "refer",
+   "urls": 1
+  },
+  "tntgjhjb.live.sxmty.com": {
+   "direct": "URLError",
+   "refer": 404,
+   "proxy": 502,
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "ali-vl.cztv.com": {
+   "direct": "URLError",
+   "refer": 200,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "refer",
+   "urls": 1
+  },
   "tvpull.hmgbtv.com": {
    "direct": "URLError",
    "refer": "URLError",
@@ -6945,19 +6911,65 @@
    "best": "none",
    "urls": 2
   },
-  "l2fpdktp.live.sxmty.com": {
-   "direct": "URLError",
-   "refer": 200,
-   "proxy": "TimeoutError",
-   "cn": true,
-   "ok": true,
-   "best": "refer",
-   "urls": 1
-  },
   "3ee63cd9178a070a2db29f77915c49d4.livehwc3.cn": {
    "direct": "URLError",
    "refer": "URLError",
    "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "lbyzztfe.live.sxmty.com": {
+   "direct": "URLError",
+   "refer": "URLError",
+   "proxy": "TimeoutError",
+   "cn": true,
+   "ok": false,
+   "best": "none",
+   "urls": 1
+  },
+  "183.11.239.36:808": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 502,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "tvfile.jyrmt.cn:80": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "dspdhls.appcoo.com:8888": {
+   "direct": 200,
+   "refer": null,
+   "proxy": 200,
+   "cn": true,
+   "ok": true,
+   "best": "direct",
+   "urls": 1
+  },
+  "raw.githubusercontent.com": {
+   "direct": "overseas",
+   "refer": null,
+   "proxy": 200,
+   "cn": false,
+   "overseas": true,
+   "ok": true,
+   "best": "proxy",
+   "urls": 1
+  },
+  "liveout.btzx.com.cn": {
+   "direct": 404,
+   "refer": 404,
+   "proxy": 502,
    "cn": true,
    "ok": false,
    "best": "none",
@@ -6975,15 +6987,6 @@
   "222.169.85.8:9901": {
    "direct": "TimeoutError",
    "refer": "TimeoutError",
-   "proxy": 502,
-   "cn": true,
-   "ok": false,
-   "best": "none",
-   "urls": 1
-  },
-  "tntgjhjb.live.sxmty.com": {
-   "direct": 404,
-   "refer": 404,
    "proxy": 502,
    "cn": true,
    "ok": false,
