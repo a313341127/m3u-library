@@ -175,9 +175,18 @@ LIVE_PORT_BLACKLIST = (82, 98)
 # 央视频道在任何情况下都不再回退到 guovin/cctvios（购物台），见 collector/live.py 择优逻辑。
 # 槽位 N = 运营商频道序号：CCTV1-12 对应 1-12；CCTV5+(赛事) 排在 CCTV12 之后占 13 号，
 # 故 CCTV13-17 对应 14-18（依据：线上 CCTV13=N14 用户未反馈台不对 → 印证 5+ 占 13 号的整体 +1 布局）。
+#
+# 2026-12-26 增补：运营商源国内实测吞吐劣化到 ~52KB/s（CCTV 全线"能出画面但一卡一卡"），
+# 补充浙江广电蓝天 CDN（cztv.com，运营商级干净源，帧画面核验过台标）：
+#   channel15/1080p = CCTV1（台标核验），channel19/1080p = CCTV1 备线，
+#   channel21/1080p = CCTV13（guovin/dzy321 两份公开清单一致标注）。
+#   三条源国内实测均 ~15MB/s（跑满测速窗）。生成器按实测吞吐自动择优排序。
+CCTV_CZTV_HOST = "https://ali-m-l.cztv.com/channels/lantian"
 CCTV_OPERATOR_HOST = "http://183.250.156.180:9999/newlive/live/hls"
 CCTV_OFFICIAL = {
-    "CCTV1":  [f"{CCTV_OPERATOR_HOST}/1/live.m3u8"],
+    "CCTV1":  [f"{CCTV_CZTV_HOST}/channel15/1080p.m3u8",
+               f"{CCTV_CZTV_HOST}/channel19/1080p.m3u8",
+               f"{CCTV_OPERATOR_HOST}/1/live.m3u8"],
     "CCTV2":  [f"{CCTV_OPERATOR_HOST}/2/live.m3u8"],
     "CCTV3":  [f"{CCTV_OPERATOR_HOST}/3/live.m3u8"],
     "CCTV4":  [f"{CCTV_OPERATOR_HOST}/4/live.m3u8"],
@@ -190,7 +199,8 @@ CCTV_OFFICIAL = {
     "CCTV10": [f"{CCTV_OPERATOR_HOST}/10/live.m3u8"],
     "CCTV11": [f"{CCTV_OPERATOR_HOST}/11/live.m3u8"],
     "CCTV12": [f"{CCTV_OPERATOR_HOST}/12/live.m3u8"],
-    "CCTV13": [f"{CCTV_OPERATOR_HOST}/14/live.m3u8"],
+    "CCTV13": [f"{CCTV_CZTV_HOST}/channel21/1080p.m3u8",
+               f"{CCTV_OPERATOR_HOST}/14/live.m3u8"],
     "CCTV14": [f"{CCTV_OPERATOR_HOST}/15/live.m3u8"],
     "CCTV15": [f"{CCTV_OPERATOR_HOST}/16/live.m3u8"],
     "CCTV16": [f"{CCTV_OPERATOR_HOST}/17/live.m3u8"],
