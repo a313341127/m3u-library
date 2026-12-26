@@ -159,14 +159,19 @@ def _host_speed_tier(url_: str):
 
 
 def _netloc_is_cn(url_: str) -> bool:
-    """netloc 是否为国内 IP/域名。优先体检表 cn 字段，IP 内联判断，域名不解析
-    （CI 里 DNS 解析慢且不可靠）。"""
+    """netloc 是否为国内 IP/域名。优先体检表 cn 字段，IP 内联判断；
+    域名先过已知国内 CDN 域名表（CI 里 DNS 解析慢且不可靠，不能现解析），
+    .cn 后缀直接认定国内，其余域名保守判境外。"""
     d = _health.info(url_)
     if d.get("cn") is True:
         return True
-    if d.get("cn") is False:
+    if d.get("cn") is False and d.get("cn_source") == "ip":
         return False
     host = (urlparse(url_).netloc or "").split(":")[0]
+    low = host.lower()
+    for suf in _KNOWN_CN_DOMAINS:
+        if low == suf or low.endswith("." + suf):
+            return True
     try:
         import ipaddress as _ipmod
         a = _ipmod.ip_address(host)
@@ -177,9 +182,61 @@ def _netloc_is_cn(url_: str) -> bool:
         return False
 
 
+# 已知国内 CDN 域名（实测确认的国内视角源）：域名不是 IP，走不了 IP 段表，
+# 健康表又只覆盖采集体检过的 host，这里显式收录，避免被保守判成境外压到档尾。
+_KNOWN_CN_DOMAINS = (
+    "cztv.com",         # 浙江广电蓝天 CDN（CCTV1/13 及浙江系频道实测 ~15MB/s）
+    "cztvcloud.com",    # 蓝天云（新蓝云县级台）
+    "mgtv.com",         # 芒果TV（湖南卫视实测 ~1.1MB/s）
+    "miguvideo.com",    # 咪咕视频
+    "myalicdn.com",     # 阿里体育 CDN
+    "chinamobile.com",  # 移动 IPTV CDN（iptv.cdn.ha.chinamobile.com）
+)
+
+
 def build_live(prefix: str) -> list:
     """从 live 表构建直播频道列表（按 央视/卫视/地方/港澳台 排序，同频道多线路合并）。"""
     from collector.live import list_live
+
+
+# 直播线路国内实测吞吐（scripts/probe_live_speed.py 产出）。可达性探测只回答
+# "能不能打开清单"，回答不了"稳态带宽够不够"——清单秒开但只有 ~100KB/s 的
+# 慢源曾被排到首位，用户端「能出画面但一直卡」的主因。本表在可达档内部细分：
+#   实测快(≥fast_kb) > 未测/超时 > 实测中 > 实测慢(<mid_kb) > 实测死(拿到清单
+#   但取不到分片)。timeout 是临时抖动，按未测处理不改判，避免误杀。
+def _load_live_speed() -> dict:
+    global _LIVE_SPEED
+    if _LIVE_SPEED is None:
+        try:
+            with open(os.path.join(ROOT, "data", "live_speed.json"), encoding="utf-8") as f:
+                _LIVE_SPEED = json.load(f) or {}
+        except Exception:
+            _LIVE_SPEED = {}
+    return _LIVE_SPEED
+
+
+_LIVE_SPEED = None
+
+
+def _live_speed_sub(u: str):
+    """返回 (子档, -实测KB/s)：子档 0快>1未测/超时>2中>3慢>4死；同档内速率降序。"""
+    d = _load_live_speed()
+    rec = (d.get("urls") or {}).get(u)
+    if not rec:
+        return (1, 0.0)
+    fast = d.get("fast_kb", 400)
+    mid = d.get("mid_kb", 150)
+    st = rec.get("status")
+    if st == "ok":
+        kb = rec.get("kb") or 0
+        if kb >= fast:
+            return (0, -kb)
+        if kb >= mid:
+            return (2, -kb)
+        return (3, -kb)
+    if st == "timeout":
+        return (1, 0.0)
+    return (4, 0.0)
 
     # list_live 已按 LIVE_CATEGORY_ORDER + channel_sort_key + latency 排好序
     rows = list_live()
@@ -269,27 +326,49 @@ def build_live(prefix: str) -> list:
         # 整条消失——CCTV1/6 事故根因）。改为「国内视角排序 + 全死频道丢弃」：
         #   运营商源(0) > 实测可播且国内(1) > 国内段未测(2) > 实测可播但境外(3)
         #   > 未测境外(4) > 本机实测不可达(5)
-        # 107.150.60.122 这类重定向型境外源本机"可连"但吞吐只有 ~100KB/s（
-        # 稳态卡顿主因），必须排在任何国内候选之后；稳定排序保持测速优选顺序。
+        # 档内再按国内实测吞吐细分（scripts/probe_live_speed.py）：
+        #   快(≥400KB/s) > 未测/超时 > 中(150~400) > 慢(<150) > 拿不到分片(死)
+        # 可达≠流畅：清单秒开但稳态 ~100KB/s 的慢源不再霸占首位。
         # 全死频道（本机探测全 False）丢弃，避免"点开必打不开"。
         probe = _load_live_probe()
         def _lrank(u):
             netloc = urlparse(u).netloc.lower()
+            sub, neg = _live_speed_sub(u)
             if _op_netloc and netloc == _op_netloc:
-                return 0
+                # 运营商源不再是终身档0：实测慢(52KB/s)的运营商源会把 CCTV 全家
+                # 卡成幻灯片还压死一切快源。按吞吐重新裁决——
+                #   快/未测: 维持档0；中/慢: 降到国内档同位(实测快源可越位)；
+                #   拿不到分片: 直接按实测死(档5)处理。
+                if sub in (0, 1):
+                    return (0, sub, neg)
+                if sub in (2, 3):
+                    return (1, sub, neg)
+                return (5, 4, 0.0)
             cn = _netloc_is_cn(u)
             p = probe.get(u)
+            # 吞吐实测（更新鲜、更接近真实播放）覆盖旧可达结论：
+            #   实测能拉到分片(快/中/慢) => 今天可播；实测拿不到分片 => 今天不可播。
+            # 未测/超时(sub=1)时沿用旧探测结论，不轻率改判。
+            if sub in (0, 2, 3):
+                p = True
+            elif sub == 4:
+                p = False
             if p is True:
-                return 1 if cn else 3
-            if cn:
-                return 2
-            if p is False:
-                return 5
-            return 4
+                tier = 1 if cn else 3
+            elif cn:
+                tier = 2
+            elif p is False:
+                tier = 5
+            else:
+                tier = 4
+            return (tier, sub, neg)
         sources = rec.pop("sources")
         sources.sort(key=_lrank)
+        # 全死频道丢弃只信专用可达性探测（probe_live_cn），不用单时刻吞吐快照——
+        # 107.150 这类源今天拿不到分片、过去几周一直能播，单次测速判死会重演
+        # "CCTV1/6 消失"事故（317/566 频道会被误删，东方/安徽/四川卫视全在列）。
         if probe and all(probe.get(u) is False for u in sources):
-            continue  # 该频道所有线路本机均实测不可达，丢弃
+            continue
         if not sources:
             continue
         cat = key[0]
