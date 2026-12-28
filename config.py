@@ -177,16 +177,15 @@ LIVE_PORT_BLACKLIST = (82, 98)
 # 故 CCTV13-17 对应 14-18（依据：线上 CCTV13=N14 用户未反馈台不对 → 印证 5+ 占 13 号的整体 +1 布局）。
 #
 # 2026-12-26 增补：运营商源国内实测吞吐劣化到 ~52KB/s（CCTV 全线"能出画面但一卡一卡"），
-# 补充浙江广电蓝天 CDN（cztv.com，运营商级干净源，帧画面核验过台标）：
-#   channel15/1080p = CCTV1（台标核验），channel19/1080p = CCTV1 备线，
-#   channel21/1080p = CCTV13（guovin/dzy321 两份公开清单一致标注）。
-#   三条源国内实测均 ~15MB/s（跑满测速窗）。生成器按实测吞吐自动择优排序。
+# 曾补充浙江广电蓝天 CDN（cztv.com）channel15/19 给 CCTV1——但 2026-12-28 用户实测
+# CCTV1 播出「浙江少儿」：channel19 帧核验确认是浙江少儿（上一轮台标识别误判），
+# channel15 持续输出无台标失焦画面、身份无法确认。两条全部撤下，CCTV1 回退运营商源。
+#   channel21/1080p = CCTV13（12-26 与 12-28 两日帧核验台标均正确，保留）。
+# 教训：帧核验必须在注入当日做、且需要多时段复核；单次抽帧的台标识别不可靠。
 CCTV_CZTV_HOST = "https://ali-m-l.cztv.com/channels/lantian"
 CCTV_OPERATOR_HOST = "http://183.250.156.180:9999/newlive/live/hls"
 CCTV_OFFICIAL = {
-    "CCTV1":  [f"{CCTV_CZTV_HOST}/channel15/1080p.m3u8",
-               f"{CCTV_CZTV_HOST}/channel19/1080p.m3u8",
-               f"{CCTV_OPERATOR_HOST}/1/live.m3u8"],
+    "CCTV1":  [f"{CCTV_OPERATOR_HOST}/1/live.m3u8"],
     "CCTV2":  [f"{CCTV_OPERATOR_HOST}/2/live.m3u8"],
     "CCTV3":  [f"{CCTV_OPERATOR_HOST}/3/live.m3u8"],
     "CCTV4":  [f"{CCTV_OPERATOR_HOST}/4/live.m3u8"],
