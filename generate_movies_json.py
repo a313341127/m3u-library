@@ -194,11 +194,6 @@ _KNOWN_CN_DOMAINS = (
 )
 
 
-def build_live(prefix: str) -> list:
-    """从 live 表构建直播频道列表（按 央视/卫视/地方/港澳台 排序，同频道多线路合并）。"""
-    from collector.live import list_live
-
-
 # 直播线路国内实测吞吐（scripts/probe_live_speed.py 产出）。可达性探测只回答
 # "能不能打开清单"，回答不了"稳态带宽够不够"——清单秒开但只有 ~100KB/s 的
 # 慢源曾被排到首位，用户端「能出画面但一直卡」的主因。本表在可达档内部细分：
@@ -237,6 +232,11 @@ def _live_speed_sub(u: str):
     if st == "timeout":
         return (1, 0.0)
     return (4, 0.0)
+
+
+def build_live(prefix: str) -> list:
+    """从 live 表构建直播频道列表（按 央视/卫视/地方/港澳台 排序，同频道多线路合并）。"""
+    from collector.live import list_live
 
     # list_live 已按 LIVE_CATEGORY_ORDER + channel_sort_key + latency 排好序
     rows = list_live()
