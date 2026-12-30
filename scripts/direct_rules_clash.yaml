@@ -6,6 +6,7 @@ rules:
   - DOMAIN-SUFFIX,workers.dev,Proxy
   - DOMAIN-KEYWORD,baofeng,DIRECT
   - DOMAIN-KEYWORD,bdzybf,DIRECT
+  - DOMAIN-KEYWORD,bfedge,DIRECT
   - DOMAIN-KEYWORD,cdnlz,DIRECT
   - DOMAIN-KEYWORD,cnppvodcdn,DIRECT
   - DOMAIN-KEYWORD,cztv,DIRECT
@@ -60,6 +61,9 @@ rules:
   - DOMAIN-SUFFIX,bdzybf22.com,DIRECT
   - DOMAIN-SUFFIX,bdzybf7.com,DIRECT
   - DOMAIN-SUFFIX,bestv.cn,DIRECT
+  - DOMAIN-SUFFIX,bfedge1eu261208.com,DIRECT
+  - DOMAIN-SUFFIX,bfedge3eu261208.com,DIRECT
+  - DOMAIN-SUFFIX,bfedge7eu261208.com,DIRECT
   - DOMAIN-SUFFIX,bfeng10.com,DIRECT
   - DOMAIN-SUFFIX,bfeng11.com,DIRECT
   - DOMAIN-SUFFIX,bfikuncdn.com,DIRECT
@@ -173,7 +177,6 @@ rules:
   - DOMAIN-SUFFIX,gatv.com.cn,DIRECT
   - DOMAIN-SUFFIX,gggread.com,DIRECT
   - DOMAIN-SUFFIX,gghhij.com,DIRECT
-  - DOMAIN-SUFFIX,githubusercontent.com,DIRECT
   - DOMAIN-SUFFIX,gstv.com.cn,DIRECT
   - DOMAIN-SUFFIX,gsuus.com,DIRECT
   - DOMAIN-SUFFIX,guoluche.com,DIRECT
@@ -320,6 +323,7 @@ rules:
   - DOMAIN-SUFFIX,playback-speed.com,DIRECT
   - DOMAIN-SUFFIX,power34play.vip,DIRECT
   - DOMAIN-SUFFIX,ppqrrs.com,DIRECT
+  - DOMAIN-SUFFIX,pybtv.cn,DIRECT
   - DOMAIN-SUFFIX,qcrmt.com,DIRECT
   - DOMAIN-SUFFIX,qingting.fm,DIRECT
   - DOMAIN-SUFFIX,qq.com,DIRECT
